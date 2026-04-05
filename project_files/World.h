@@ -1,0 +1,18 @@
+#pragma once
+#include <iostream>
+#include <vector>
+
+class Organism;
+
+class World
+{
+private:
+    int world_width, world_height;
+    std::vector<Organism *> organisms;
+
+public:
+    World(int world_width, int world_height);
+    void drawWorld();
+    void makeTurn();
+    ~World();
+};
