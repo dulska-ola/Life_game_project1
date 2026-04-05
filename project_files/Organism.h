@@ -1,0 +1,21 @@
+#pragma once
+#include <iostream>
+
+class World;
+
+class Organism
+{
+protected:
+    int strength;
+    int initiative;
+    int position_x, position_y;
+    int age;
+    World *world;
+
+public:
+    Organism(int strength, int initiative, int position_x, int position_y, int age, World *world);
+    virtual void action() = 0;
+    virtual void collision() = 0;
+    virtual void draw() = 0;
+    virtual ~Organism() = default;
+};
