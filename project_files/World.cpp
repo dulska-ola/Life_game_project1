@@ -25,7 +25,20 @@ void World::drawWorld()
             }
             else
             {
-                cout << " ";
+                bool drawn = false;
+                for (int k = 0; k < organisms.size(); k++)
+                {
+                    if (organisms[k]->GetX() == j && organisms[k]->GetY() == i)
+                    {
+                        organisms[k]->draw();
+                        drawn = true;
+                        break;
+                    }
+                    if (!drawn)
+                    {
+                        cout << " ";
+                    }
+                }
             }
         }
         cout << endl;
@@ -33,6 +46,10 @@ void World::drawWorld()
 }
 void World::makeTurn()
 {
+}
+void World::addOrganism(Organism *organism)
+{
+    organisms.push_back(organism);
 }
 World::~World()
 {

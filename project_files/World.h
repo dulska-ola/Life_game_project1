@@ -14,5 +14,6 @@ public:
     World(int world_width, int world_height);
     void drawWorld();
     void makeTurn();
+    void addOrganism(Organism *organism);
     ~World();
 };

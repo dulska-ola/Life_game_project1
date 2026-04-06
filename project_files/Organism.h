@@ -17,5 +17,7 @@ public:
     virtual void action() = 0;
     virtual void collision() = 0;
     virtual void draw() = 0;
+    int GetX();
+    int GetY();
     virtual ~Organism() = default;
 };
