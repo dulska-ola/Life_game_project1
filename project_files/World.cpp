@@ -3,7 +3,8 @@
 #include "World.h"
 #include "Organism.h"
 using namespace std;
-
+// bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
+// uzupelnienie makeTurn, na razie nie mamy klasy human wiec tez nie mamy do czego sie odniesc
 World::World(int world_width, int world_height) : world_width(world_width), world_height(world_height)
 {
 }
