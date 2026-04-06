@@ -12,3 +12,11 @@ int Organism::GetY()
 {
     return position_y;
 }
+void Organism::SetX(int x)
+{
+    position_x = x;
+}
+void Organism::SetY(int y)
+{
+    position_y = y;
+}

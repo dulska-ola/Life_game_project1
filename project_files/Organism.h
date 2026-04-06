@@ -19,5 +19,7 @@ public:
     virtual void draw() = 0;
     int GetX();
     int GetY();
+    void SetX(int x);
+    void SetY(int y);
     virtual ~Organism() = default;
 };

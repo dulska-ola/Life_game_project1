@@ -46,6 +46,9 @@ void World::drawWorld()
 }
 void World::makeTurn()
 {
+    for(int i=0;i<organisms.size();i++){
+        organisms[i]->action();
+    }
 }
 void World::addOrganism(Organism *organism)
 {
