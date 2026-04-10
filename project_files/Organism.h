@@ -16,7 +16,7 @@ public:
     Organism(int strength, int initiative, int position_x, int position_y, int age, World *world);
     virtual void action() = 0;
     virtual void collision() = 0;
-    virtual void draw() = 0;
+    virtual char draw() = 0;
     int GetX();
     int GetY();
     void SetX(int x);

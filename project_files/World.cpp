@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include <cstdlib>
 #include "World.h"
 #include "Organism.h"
@@ -10,18 +11,23 @@ World::World(int world_width, int world_height) : world_width(world_width), worl
 }
 void World::drawWorld()
 {
-    system("cls");
+    string game_board = "";
     for (int i = 0; i < world_height; i++)
     {
         for (int j = 0; j < world_width; j++)
         {
-            if (i == 0 || i == world_height - 1)
+            if ((i == 0 && j == 0) || (i == 0 && j == world_width - 1) ||
+                (i == world_height - 1 && j == 0) || (i == world_height - 1 && j == world_width - 1))
             {
-                cout << "-";
+                game_board += "+";
+            }
+            else if (i == 0 || i == world_height - 1)
+            {
+                game_board += "-";
             }
             else if (j == 0 || j == world_width - 1)
             {
-                cout << "|";
+                game_board += "|";
             }
             else
             {
@@ -30,23 +36,26 @@ void World::drawWorld()
                 {
                     if (organisms[k]->GetX() == j && organisms[k]->GetY() == i)
                     {
-                        organisms[k]->draw();
+                        game_board += organisms[k]->draw();
                         drawn = true;
                         break;
                     }
-                    if (!drawn)
-                    {
-                        cout << " ";
-                    }
+                }
+                if (!drawn)
+                {
+                    game_board += " ";
                 }
             }
         }
-        cout << endl;
+        game_board += "\n";
     }
+    system("cls");
+    cout << game_board;
 }
 void World::makeTurn()
 {
-    for(int i=0;i<organisms.size();i++){
+    for (int i = 0; i < organisms.size(); i++)
+    {
         organisms[i]->action();
     }
 }
