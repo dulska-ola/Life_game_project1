@@ -4,9 +4,14 @@
 
 class Human : public Animal
 {
+protected:
+    char direction;
+
 public:
-    Human(int strength, int initiative, int position_x, int position_y, int age, World *world);
+    Human(int position_x, int position_y, int age, World *world);
     void action() override;
+    void collision() override;
+    void setDirection(char direction);
     char draw() override;
     ~Human() = default;
 };
