@@ -16,5 +16,6 @@ public:
     void drawWorld();
     void makeTurn();
     void addOrganism(Organism *organism);
+    Organism* getOrganismPossition(int x, int y);
     ~World();
 };

@@ -69,6 +69,14 @@ void World::addOrganism(Organism *organism)
 {
     organisms.push_back(organism);
 }
+Organism* World::getOrganismPossition(int x,int y){
+    for (int i=0;i<organisms.size();i++){
+        if(organisms[i]->GetX()==x && organisms[i]->GetY()==y){
+            return organisms[i];
+        }
+    }
+    return nullptr;
+}
 World::~World()
 {
     // memory deallocation
