@@ -12,6 +12,7 @@ private:
 
 public:
     World(int world_width, int world_height);
+    int getWidth(),getHeight();
     void drawWorld();
     void makeTurn();
     void addOrganism(Organism *organism);

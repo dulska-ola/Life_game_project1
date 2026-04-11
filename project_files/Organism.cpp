@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Organism.h"
+#include "World.h"
 
 Organism::Organism(int strength, int initiative, int position_x, int position_y, int age, World *world) : strength(strength), initiative(initiative), position_x(position_x), position_y(position_y), age(age), world(world)
 {
@@ -14,9 +15,15 @@ int Organism::GetY()
 }
 void Organism::SetX(int x)
 {
-    position_x = x;
+    if (x >= 1 && x <= world->getWidth() - 2)
+    {
+        position_x = x;
+    }
 }
 void Organism::SetY(int y)
 {
-    position_y = y;
+    if (y >= 1 && y <= world->getHeight() - 2)
+    {
+        position_y = y;
+    }
 }

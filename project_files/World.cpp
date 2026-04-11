@@ -9,6 +9,12 @@ using namespace std;
 World::World(int world_width, int world_height) : world_width(world_width), world_height(world_height)
 {
 }
+int World::getWidth(){
+    return world_width;
+}
+int World::getHeight(){
+    return world_height;
+}
 void World::drawWorld()
 {
     string game_board = "";
