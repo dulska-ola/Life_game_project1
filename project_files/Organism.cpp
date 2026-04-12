@@ -39,14 +39,25 @@ int Organism::getStrength()
 {
     return strength;
 }
+int Organism::getInitiative(){
+    return initiative;
+}
+int Organism::getAge(){
+    return age;
+}
+void Organism::getOlder(){
+    age++;
+}
 void Organism::collision(Organism *attackedOrg)
 {
     if (this->getStrength() >= attackedOrg->getStrength())
     {
+        world->addcomment(attackedOrg->getName() + " was killed by " + this->getName());
         attackedOrg->kill();
     }
     else
     {
+        world->addcomment(this->getName() + " was killed by " + attackedOrg->getName());
         this->kill();
     }
 }

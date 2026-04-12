@@ -1,11 +1,20 @@
 #include <iostream>
 #include <string>
 #include <cstdlib>
+#include <algorithm>
 #include "World.h"
 #include "Organism.h"
 using namespace std;
 // bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
 // uzupelnienie makeTurn, na razie nie mamy klasy human wiec tez nie mamy do czego sie odniesc
+
+bool whoIsOlder(Organism* a, Organism* b){
+    if(a->getInitiative() != b->getInitiative()){
+        return a->getInitiative() > b->getInitiative();
+    }
+    return a->getAge() > b->getAge();
+}
+
 World::World(int world_width, int world_height) : world_width(world_width), world_height(world_height)
 {
 }
@@ -58,14 +67,22 @@ void World::drawWorld()
         game_board += "\n";
     }
     system("cls");
+    cout<<"Game of life by Aleksandra Dulska s 208030"<<endl;
     cout << game_board;
+    cout<<"~~~~~~~Game updates~~~~~~~"<<endl;
+    for (int i=0;i<comments.size();i++){
+        cout<<"~~"<<comments[i]<<"~~"<<endl;
+    }
 }
 void World::makeTurn()
 {
+    std::sort(organisms.begin(), organisms.end(), whoIsOlder);
     for (int i = 0; i < organisms.size(); i++)
     {
         if (organisms[i]->getAliveStatus())
         {
+            addcomment(organisms[i]->getName() + " is making a move...");
+            organisms[i]->getOlder();
             organisms[i]->action();
         }
     }
@@ -82,6 +99,7 @@ void World::makeTurn()
 void World::addOrganism(Organism *organism)
 {
     organisms.push_back(organism);
+    addcomment(organism->getName() + " appeared in the game");
 }
 Organism *World::getOrganismPossition(int x, int y)
 {
@@ -93,6 +111,12 @@ Organism *World::getOrganismPossition(int x, int y)
         }
     }
     return nullptr;
+}
+void World::addcomment(string com){
+    comments.push_back(com);
+    if(comments.size()>7){
+        comments.erase(comments.begin());
+    }
 }
 World::~World()
 {

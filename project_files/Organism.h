@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <string>
 
 class World;
 
@@ -18,12 +19,17 @@ public:
     virtual void action() = 0;
     virtual void collision(Organism *attackedOrg);
     virtual char draw() = 0;
+    virtual std::string getName()=0;
     int GetX();
     int GetY();
     void SetX(int x);
     void SetY(int y);
     bool getAliveStatus();
     int getStrength();
+    int getInitiative();
+    int getAge();
     void kill();
+    void getOlder();
+
     virtual ~Organism() = default;
 };

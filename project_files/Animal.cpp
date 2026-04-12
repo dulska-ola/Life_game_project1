@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include "Organism.h"
 #include "Animal.h"
 #include "World.h"

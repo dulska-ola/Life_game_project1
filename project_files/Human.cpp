@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstdlib>
+#include <string>
 #include "Organism.h"
 #include "Human.h"
 
@@ -12,6 +13,9 @@ char Human::draw()
 void Human::setDirection(char dir)
 {
     direction = dir;
+}
+std::string Human::getName(){
+    return "Human";
 }
 void Human::action()
 {

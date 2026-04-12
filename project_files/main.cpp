@@ -2,6 +2,7 @@
 #include <conio.h>
 #include <windows.h>
 #include <ctime>
+#include <cstdlib>
 #include "World.h"
 #include "Wolf.h"
 #include "Human.h"

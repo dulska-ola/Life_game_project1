@@ -1,14 +1,16 @@
 #pragma once
 #include <iostream>
 #include <vector>
+#include <string>
 
 class Organism;
 
 class World
 {
-private:
+protected:
     int world_width, world_height;
     std::vector<Organism *> organisms;
+    std::vector<std::string> comments;
 
 public:
     World(int world_width, int world_height);
@@ -16,6 +18,7 @@ public:
     void drawWorld();
     void makeTurn();
     void addOrganism(Organism *organism);
+    void addcomment(std::string com);
     Organism* getOrganismPossition(int x, int y);
     ~World();
 };
