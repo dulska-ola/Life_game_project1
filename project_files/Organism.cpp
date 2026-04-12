@@ -2,7 +2,7 @@
 #include "Organism.h"
 #include "World.h"
 
-Organism::Organism(int strength, int initiative, int position_x, int position_y, int age, World *world) : strength(strength), initiative(initiative), position_x(position_x), position_y(position_y), age(age), world(world)
+Organism::Organism(int strength, int initiative, int position_x, int position_y, int age, World *world) : strength(strength), initiative(initiative), position_x(position_x), position_y(position_y), age(age), isAlive(true), world(world)
 {
 }
 int Organism::GetX()
@@ -25,5 +25,28 @@ void Organism::SetY(int y)
     if (y >= 1 && y <= world->getHeight() - 2)
     {
         position_y = y;
+    }
+}
+bool Organism::getAliveStatus()
+{
+    return isAlive;
+}
+void Organism::kill()
+{
+    isAlive = false;
+}
+int Organism::getStrength()
+{
+    return strength;
+}
+void Organism::collision(Organism *attackedOrg)
+{
+    if (this->getStrength() >= attackedOrg->getStrength())
+    {
+        attackedOrg->kill();
+    }
+    else
+    {
+        this->kill();
     }
 }

@@ -15,22 +15,25 @@ void Human::setDirection(char dir)
 }
 void Human::action()
 {
+    // before changing the possition we need to check if there is a different organism on that possition already
+    int finalX = GetX();
+    int finalY = GetY();
     if (direction == 'w' || direction == 'W')
     {
-        SetY(GetY() - 1);
+        finalY--;
     }
     else if (direction == 's' || direction == 'S')
     {
-        SetY(GetY() + 1);
+        finalY++;
     }
     else if (direction == 'a' || direction == 'A')
     {
-        SetX(GetX() - 1);
+        finalX--;
     }
     else if (direction == 'd' || direction == 'D')
     {
-        SetX(GetX() + 1);
+        finalX++;
     }
     direction = ' ';
+    checkingPossitions(finalX, finalY);
 }
-void Human::collision() {}

@@ -9,10 +9,12 @@ using namespace std;
 World::World(int world_width, int world_height) : world_width(world_width), world_height(world_height)
 {
 }
-int World::getWidth(){
+int World::getWidth()
+{
     return world_width;
 }
-int World::getHeight(){
+int World::getHeight()
+{
     return world_height;
 }
 void World::drawWorld()
@@ -40,7 +42,7 @@ void World::drawWorld()
                 bool drawn = false;
                 for (int k = 0; k < organisms.size(); k++)
                 {
-                    if (organisms[k]->GetX() == j && organisms[k]->GetY() == i)
+                    if (organisms[k]->GetX() == j && organisms[k]->GetY() == i && organisms[k]->getAliveStatus())
                     {
                         game_board += organisms[k]->draw();
                         drawn = true;
@@ -62,16 +64,31 @@ void World::makeTurn()
 {
     for (int i = 0; i < organisms.size(); i++)
     {
-        organisms[i]->action();
+        if (organisms[i]->getAliveStatus())
+        {
+            organisms[i]->action();
+        }
+    }
+    for (int i = 0; i < organisms.size(); i++)
+    {
+        if (!organisms[i]->getAliveStatus())
+        {
+            delete organisms[i];
+            organisms.erase(organisms.begin() + i);
+            i--;
+        }
     }
 }
 void World::addOrganism(Organism *organism)
 {
     organisms.push_back(organism);
 }
-Organism* World::getOrganismPossition(int x,int y){
-    for (int i=0;i<organisms.size();i++){
-        if(organisms[i]->GetX()==x && organisms[i]->GetY()==y){
+Organism *World::getOrganismPossition(int x, int y)
+{
+    for (int i = 0; i < organisms.size(); i++)
+    {
+        if (organisms[i]->GetX() == x && organisms[i]->GetY() == y && organisms[i]->getAliveStatus())
+        {
             return organisms[i];
         }
     }

@@ -9,4 +9,3 @@ char Wolf::draw()
 {
     return 'W';
 }
-void Wolf::collision() {}
