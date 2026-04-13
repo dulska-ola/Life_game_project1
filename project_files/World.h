@@ -19,6 +19,7 @@ public:
     void makeTurn();
     void addOrganism(Organism *organism);
     void addcomment(std::string com);
+    bool GameOverCom();
     Organism* getOrganismPossition(int x, int y);
     ~World();
 };

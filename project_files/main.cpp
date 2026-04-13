@@ -8,13 +8,17 @@
 #include "Human.h"
 using namespace std;
 
-bool handleInput(Human* human){
+bool handleInput(Human *human, bool butDidYouDie)
+{
     char key = _getch();
     if (key == 'q' || key == 'Q')
     {
         return false;
     }
-    human->setDirection(key);
+    if (!butDidYouDie)
+    {
+        human->setDirection(key);
+    }
     return true;
 }
 int main()
@@ -31,11 +35,21 @@ int main()
     Human *human = new Human(10, 10, 0, &myWorld);
     myWorld.addOrganism(wolf);
     myWorld.addOrganism(human);
+    bool isHumanDead = false;
+    isHumanDead = myWorld.GameOverCom();
     while (true)
     {
         myWorld.drawWorld();
-        if(!handleInput(human)){break;}
+        if (!handleInput(human, isHumanDead))
+        {
+            break;
+        }
         myWorld.makeTurn();
+        if (isHumanDead == false)
+        {
+            isHumanDead = myWorld.GameOverCom();
+        }
     }
+    myWorld.drawWorld();
     return 0;
 }
