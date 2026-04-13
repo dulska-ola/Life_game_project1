@@ -33,8 +33,8 @@ int main()
     World myWorld(60, 20);
     Wolf *wolf = new Wolf(30, 10, &myWorld);
     Human *human = new Human(10, 10, 0, &myWorld);
-    myWorld.addOrganism(wolf);
     myWorld.addOrganism(human);
+    myWorld.spawnOrganisms();
     bool isHumanDead = false;
     isHumanDead = myWorld.GameOverCom();
     while (true)

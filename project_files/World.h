@@ -20,6 +20,7 @@ public:
     void addOrganism(Organism *organism);
     void addcomment(std::string com);
     bool GameOverCom();
+    void spawnOrganisms();
     Organism* getOrganismPossition(int x, int y);
     ~World();
 };

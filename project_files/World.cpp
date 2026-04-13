@@ -4,6 +4,7 @@
 #include <algorithm>
 #include "World.h"
 #include "Organism.h"
+#include "Wolf.h"
 using namespace std;
 // bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
 // uzupelnienie makeTurn, na razie nie mamy klasy human wiec tez nie mamy do czego sie odniesc
@@ -133,6 +134,18 @@ void World::addcomment(string com)
     if (comments.size() > 7)
     {
         comments.erase(comments.begin());
+    }
+}
+void World::spawnOrganisms(){
+    int wolfs = (rand()%5)+1;
+    for (int i =0; i<wolfs; i++){
+        int randX, randY;
+        do {
+            randX = (rand() % (world_width-2))+1;
+            randY = (rand() % (world_height-2))+1;
+        } while (getOrganismPossition(randX, randY) != nullptr);
+
+        addOrganism(new Wolf(randX, randY, this));
     }
 }
 World::~World()
