@@ -7,7 +7,8 @@ Plant::Plant(int strength, int position_x, int position_y, int age, World *world
 {
 }
 void Plant::action(){
-    int spreadChance = rand() % 10;
+    if (this->getAge() < 3) return;
+    int spreadChance = rand() % 40;
     if(spreadChance==0){
         int newX = this->GetX();
         int newY = this->GetY();

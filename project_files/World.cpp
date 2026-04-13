@@ -6,6 +6,8 @@
 #include "Organism.h"
 #include "Wolf.h"
 #include "Sheep.h"
+#include "Grass.h"
+
 using namespace std;
 // bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
 // uzupelnienie makeTurn, na razie nie mamy klasy human wiec tez nie mamy do czego sie odniesc
@@ -116,7 +118,6 @@ bool World::GameOverCom()
 void World::addOrganism(Organism *organism)
 {
     organisms.push_back(organism);
-    addcomment(organism->getName() + " appeared in the game");
 }
 Organism *World::getOrganismPossition(int x, int y)
 {
@@ -156,6 +157,11 @@ void World::spawnOrganisms(){
     for (int i = 0; i < sheeps; i++) {
         getRandomFreePositions(randX, randY);
         addOrganism(new Sheep(randX, randY, this));
+    }
+    int grass = (rand() % 11) + 10; 
+    for (int i = 0; i < grass; i++) {
+        getRandomFreePositions(randX, randY);
+        addOrganism(new Grass(randX, randY, 0, this)); 
     }
 }
 int World::getSpeciesNumber(string speciesName){
