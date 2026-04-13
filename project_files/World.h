@@ -23,5 +23,6 @@ public:
     void spawnOrganisms();
     int getSpeciesNumber(std::string speciesName);
     Organism* getOrganismPossition(int x, int y);
+    void getRandomFreePositions(int& x, int& y);
     ~World();
 };

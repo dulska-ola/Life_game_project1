@@ -55,7 +55,7 @@ void Animal::collision(Organism* other){
     if(this->getName()==other->getName()){
         int babyX,babyY;
         
-        if(world->getSpeciesNumber(this->getName())>5){//where 5 is the max number of animals of one species
+        if(world->getSpeciesNumber(this->getName())>=5){//where 5 is the max number of animals of one species
             world->addcomment("There is no place for a baby "+this->getName()+" at the moment");
             return;
         }

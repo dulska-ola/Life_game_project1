@@ -5,6 +5,7 @@
 #include "World.h"
 #include "Organism.h"
 #include "Wolf.h"
+#include "Sheep.h"
 using namespace std;
 // bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
 // uzupelnienie makeTurn, na razie nie mamy klasy human wiec tez nie mamy do czego sie odniesc
@@ -81,11 +82,11 @@ void World::drawWorld()
 void World::makeTurn()
 {
     std::sort(organisms.begin(), organisms.end(), whoIsOlder);
-    for (int i = 0; i < organisms.size(); i++)
+    int organismsCountBefore = organisms.size();
+    for (int i = 0; i < organismsCountBefore; i++)
     {
         if (organisms[i]->getAliveStatus())
         {
-            addcomment(organisms[i]->getName() + " is making a move...");
             organisms[i]->getOlder();
             organisms[i]->action();
         }
@@ -136,16 +137,25 @@ void World::addcomment(string com)
         comments.erase(comments.begin());
     }
 }
-void World::spawnOrganisms(){
-    int wolfs = (rand()%5)+1;
-    for (int i =0; i<wolfs; i++){
-        int randX, randY;
-        do {
+void World::getRandomFreePositions(int& randX,int& randY){
+    do {
             randX = (rand() % (world_width-2))+1;
             randY = (rand() % (world_height-2))+1;
         } while (getOrganismPossition(randX, randY) != nullptr);
+}
+void World::spawnOrganisms(){
+    int randX, randY;
+    getRandomFreePositions(randX,randY);
 
+    int wolves = (rand() % 4) + 1;
+    for (int i = 0; i < wolves; i++) {
+        getRandomFreePositions(randX, randY);
         addOrganism(new Wolf(randX, randY, this));
+    }
+    int sheeps = (rand() % 5) + 1;
+    for (int i = 0; i < sheeps; i++) {
+        getRandomFreePositions(randX, randY);
+        addOrganism(new Sheep(randX, randY, this));
     }
 }
 int World::getSpeciesNumber(string speciesName){
@@ -158,6 +168,7 @@ int World::getSpeciesNumber(string speciesName){
     }
     return sum;
 }
+
 World::~World()
 {
     // memory deallocation
