@@ -21,6 +21,7 @@ public:
     virtual char draw() = 0;
     virtual std::string getName()=0;
     bool orgMultiplication(int& newX, int& newY);
+    virtual Organism* newOrgBorn(int x, int y) = 0;
     int GetX();
     int GetY();
     void SetX(int x);

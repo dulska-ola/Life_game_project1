@@ -10,7 +10,6 @@ public:
     void checkingPossitions(int finalX, int finalY);
     std::string getName()=0;
     void collision(Organism* attackedOrg) override;
-    virtual Organism* newOrgBorn(int x, int y) =0;
     ~Animal() = default;
     void action() override;
 };
