@@ -14,5 +14,6 @@ public:
     void setDirection(char direction);
     std::string getName();
     char draw() override;
+    Organism *newOrgBorn(int x, int y) override;
     ~Human() = default;
 };

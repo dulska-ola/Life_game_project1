@@ -14,7 +14,8 @@ void Human::setDirection(char dir)
 {
     direction = dir;
 }
-std::string Human::getName(){
+std::string Human::getName()
+{
     return "Human";
 }
 void Human::action()
@@ -40,4 +41,8 @@ void Human::action()
     }
     direction = ' ';
     checkingPossitions(finalX, finalY);
+}
+Organism *Human::newOrgBorn(int babyX, int babyY)
+{
+    return nullptr;
 }

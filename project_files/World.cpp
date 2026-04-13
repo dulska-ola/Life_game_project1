@@ -148,6 +148,16 @@ void World::spawnOrganisms(){
         addOrganism(new Wolf(randX, randY, this));
     }
 }
+int World::getSpeciesNumber(string speciesName){
+    int sum =0;
+    for(int i=0;i<organisms.size();i++){
+        if(organisms[i]->getName()==speciesName){
+            sum++;
+        }
+
+    }
+    return sum;
+}
 World::~World()
 {
     // memory deallocation

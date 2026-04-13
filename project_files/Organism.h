@@ -17,9 +17,10 @@ protected:
 public:
     Organism(int strength, int initiative, int position_x, int position_y, int age, World *world);
     virtual void action() = 0;
-    virtual void collision(Organism *attackedOrg);
+    virtual void collision(Organism *attackedOrg)=0;
     virtual char draw() = 0;
     virtual std::string getName()=0;
+    bool orgMultiplication(int& newX, int& newY);
     int GetX();
     int GetY();
     void SetX(int x);

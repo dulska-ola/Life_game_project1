@@ -31,7 +31,6 @@ int main()
 
     srand(time(NULL));
     World myWorld(60, 20);
-    Wolf *wolf = new Wolf(30, 10, &myWorld);
     Human *human = new Human(10, 10, 0, &myWorld);
     myWorld.addOrganism(human);
     myWorld.spawnOrganisms();

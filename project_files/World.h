@@ -21,6 +21,7 @@ public:
     void addcomment(std::string com);
     bool GameOverCom();
     void spawnOrganisms();
+    int getSpeciesNumber(std::string speciesName);
     Organism* getOrganismPossition(int x, int y);
     ~World();
 };

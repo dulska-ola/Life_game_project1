@@ -48,16 +48,27 @@ int Organism::getAge(){
 void Organism::getOlder(){
     age++;
 }
-void Organism::collision(Organism *attackedOrg)
-{
-    if (this->getStrength() >= attackedOrg->getStrength())
-    {
-        world->addcomment(attackedOrg->getName() + " was killed by " + this->getName());
-        attackedOrg->kill();
+bool Organism::orgMultiplication(int& newX, int& newY){
+
+    int dx[] = {-1, 0, 1, -1, 1, -1, 0, 1};
+    int dy[] = {-1, -1, -1, 0, 0, 1, 1, 1};
+
+    int startIndex = rand() % 8;
+
+    for(int i =0;i<8;i++){
+        int indexOfCheckedPos = (indexOfCheckedPos+i) % 8;
+        int checkedX = this->GetX() + dx[indexOfCheckedPos];
+        int checkedY = this->GetY() + dy[indexOfCheckedPos];
+
+        if(checkedX>0 && checkedX<world->getWidth()-1 && checkedY>0 && checkedY<world->getHeight()-1){
+            if (world->getOrganismPossition(checkedX,checkedY)==nullptr){
+                newX=checkedX;
+                newY=checkedY;
+                return true;
+            }
+        }
     }
-    else
-    {
-        world->addcomment(this->getName() + " was killed by " + attackedOrg->getName());
-        this->kill();
-    }
+    return false;
 }
+void Organism::collision(Organism *attackedOrg)
+{}
