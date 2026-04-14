@@ -20,11 +20,6 @@ void Animal::checkingPossitions(int finalX, int finalY)
         else
         {
             this->collision(checkedOrganism);
-            if (this->getAliveStatus())
-            {
-                SetX(finalX);
-                SetY(finalY);
-            }
         }
     }
 }
@@ -70,11 +65,29 @@ void Animal::collision(Organism* other){
         this->SetY(oldY);
         return;
     }
+    if(other->getName()=="Antelope" && rand()%2==0){
+        int escapeX,escapeY;
+        if(this->orgMultiplication(escapeX,escapeY)){
+            world->addcomment("Antelope runs away from "+other->getName());
+            int oldAntelopeX = other->GetX();
+            int oldAntelopeY = other->GetY();
 
+            other->SetX(escapeX);
+            other->SetY(escapeY);
+
+            this->SetX(oldAntelopeX);
+            this->SetY(oldAntelopeY);
+            return;
+        }
+    }
     if (this->getStrength() >= other->getStrength())
     {
         world->addcomment(other->getName() + " was killed by " + this->getName());
+        int targetX = other->GetX();
+        int targetY = other->GetY();
         other->kill();
+        this->SetX(targetX);
+        this->SetY(targetY);
     }
     else
     {
