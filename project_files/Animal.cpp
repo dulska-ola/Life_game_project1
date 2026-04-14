@@ -30,6 +30,8 @@ void Animal::checkingPossitions(int finalX, int finalY)
 }
 void Animal::action()
 {
+    this->oldX= this->position_x;
+    this->oldY = this->position_y;
     int finalX = GetX();
     int finalY = GetY();
     int direction = rand() % 4;
@@ -57,14 +59,15 @@ void Animal::collision(Organism* other){
         
         if(world->getSpeciesNumber(this->getName())>=5){//where 5 is the max number of animals of one species
             world->addcomment("There is no place for a baby "+this->getName()+" at the moment");
-            return;
         }
 
-        if(this->orgMultiplication(babyX,babyY)){
+        else if(this->orgMultiplication(babyX,babyY)){
             Organism* baby = this->newOrgBorn(babyX,babyY);
             world->addOrganism(baby);
             world->addcomment("A new baby "+this->getName()+" was born");
         }
+        this->SetX(oldX);
+        this->SetY(oldY);
         return;
     }
 

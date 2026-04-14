@@ -10,6 +10,7 @@ protected:
     int strength;
     int initiative;
     int position_x, position_y;
+    int oldX, oldY;
     int age;
     bool isAlive;
     World *world;
@@ -22,10 +23,10 @@ public:
     virtual std::string getName()=0;
     bool orgMultiplication(int& newX, int& newY);
     virtual Organism* newOrgBorn(int x, int y) = 0;
-    int GetX();
-    int GetY();
-    void SetX(int x);
-    void SetY(int y);
+    int GetX(),GetOldX();
+    int GetY(),GetOldY();
+    void SetX(int x),SetOldX(int x);
+    void SetY(int y),SetOldY(int y);
     bool getAliveStatus();
     int getStrength();
     int getInitiative();

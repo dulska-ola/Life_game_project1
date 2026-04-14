@@ -27,6 +27,28 @@ void Organism::SetY(int y)
         position_y = y;
     }
 }
+int Organism::GetOldX()
+{
+    return oldX;
+}
+int Organism::GetOldY()
+{
+    return oldY;
+}
+void Organism::SetOldX(int x)
+{
+    if (x >= 1 && x <= world->getWidth() - 2)
+    {
+        oldX = x;
+    }
+}
+void Organism::SetOldY(int y)
+{
+    if (y >= 1 && y <= world->getHeight() - 2)
+    {
+        oldY = y;
+    }
+}
 bool Organism::getAliveStatus()
 {
     return isAlive;
