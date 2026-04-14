@@ -3,6 +3,7 @@
 #include <string>
 #include "Organism.h"
 #include "Human.h"
+#include "World.h"
 
 Human::Human(int position_x, int position_y, int age, World *world) : Animal(5, 4, position_x, position_y, age, world) {}
 
@@ -20,7 +21,19 @@ std::string Human::getName()
 }
 void Human::action()
 {
-    // before changing the possition we need to check if there is a different organism on that possition already
+    if ((direction == 'p' || direction == 'P'))
+    {
+        if (purificationState == 0)
+        {
+            purificationState = 10; // 5 tur działania + 5 tur ładowania
+            world->addcomment("SUPERMAN MODE ACTIVATED! (Purification)");
+        }
+        else
+        {
+            world->addcomment("Purification is on cooldown! Wait " + std::to_string(purificationState) + " turns.");
+        }
+    }
+
     int finalX = GetX();
     int finalY = GetY();
     if (direction == 'w' || direction == 'W')
@@ -41,6 +54,32 @@ void Human::action()
     }
     direction = ' ';
     checkingPossitions(finalX, finalY);
+
+    if (purificationState > 5)
+    {
+        int nowX = this->GetX();
+        int nowY = this->GetY();
+
+        int dx[] = {-1, 0, 1, -1, 1, -1, 0, 1};
+        int dy[] = {-1, -1, -1, 0, 0, 1, 1, 1};
+
+        for (int i = 0; i < 8; i++)
+        {
+            int checkX = nowX + dx[i];
+            int checkY = nowY + dy[i];
+
+            Organism *neighbour = world->getOrganismPossition(checkX, checkY);
+            if (neighbour != nullptr)
+            {
+                world->addcomment(neighbour->getName() + " KILLED BY SUPERMAN(not enough aura)");
+                neighbour->kill();
+            }
+        }
+    }
+    if (purificationState > 0)
+    {
+        purificationState--;
+    }
 }
 Organism *Human::newOrgBorn(int babyX, int babyY)
 {

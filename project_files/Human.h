@@ -7,7 +7,7 @@ class Human : public Animal
 {
 protected:
     char direction;
-
+    int purificationState;
 public:
     Human(int position_x, int position_y, int age, World *world);
     void action() override;
