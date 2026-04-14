@@ -35,7 +35,7 @@ void Sosnowsky::action()
         Organism *neighbour = world->getOrganismPossition(checkX, checkY);
         if (neighbour != nullptr)
         {
-            if (neighbour->isAnimal() == true)
+            if (neighbour->isAnimal() == true && neighbour->getName() != "CyberSheep")
             {
                 world->addcomment(neighbour->getName()+" KILLED BY SOSNOWSKY (Liked Sosnowskies personal space too much)");
                 neighbour->kill();

@@ -24,5 +24,6 @@ public:
     int getSpeciesNumber(std::string speciesName);
     Organism* getOrganismPossition(int x, int y);
     void getRandomFreePositions(int& x, int& y);
+    std::vector<Organism*> getOrganisms();
     ~World();
 };

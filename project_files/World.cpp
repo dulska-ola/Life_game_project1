@@ -14,6 +14,7 @@
 #include "Guarana.h"
 #include "Belladonna.h"
 #include "Sosnowsky.h"
+#include "CyberSheep.h"
 
 using namespace std;
 // bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
@@ -200,6 +201,12 @@ void World::spawnOrganisms()
         getRandomFreePositions(randX, randY);
         addOrganism(new Sosnowsky(randX, randY,0, this));
     }
+    int cybers = (rand() % 2) + 1;
+    for (int i = 0; i < cybers; i++)
+    {
+        getRandomFreePositions(randX, randY);
+        addOrganism(new CyberSheep(randX, randY, this));
+    }
     int foxes = (rand() % 3) + 1;
     for (int i = 0; i < foxes; i++)
     {
@@ -230,6 +237,9 @@ int World::getSpeciesNumber(string speciesName)
         }
     }
     return sum;
+}
+std::vector<Organism*> World::getOrganisms() {
+    return organisms;
 }
 
 World::~World()
