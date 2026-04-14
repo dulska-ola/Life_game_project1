@@ -7,6 +7,7 @@
 #include "Wolf.h"
 #include "Sheep.h"
 #include "Grass.h"
+#include "Fox.h"
 
 using namespace std;
 // bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
@@ -162,6 +163,11 @@ void World::spawnOrganisms(){
     for (int i = 0; i < grass; i++) {
         getRandomFreePositions(randX, randY);
         addOrganism(new Grass(randX, randY, 0, this)); 
+    }
+    int foxes = (rand() % 3) + 1; 
+    for (int i = 0; i < foxes; i++) {
+        getRandomFreePositions(randX, randY);
+        addOrganism(new Fox(randX, randY, this)); 
     }
 }
 int World::getSpeciesNumber(string speciesName){
