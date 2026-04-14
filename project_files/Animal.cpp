@@ -98,6 +98,10 @@ void Animal::collision(Organism *other)
     if (this->getStrength() >= other->getStrength())
     {
         world->addcomment(other->getName() + " was killed by " + this->getName());
+        if(other->getName()=="Guarana"){
+            this->strength=this->getStrength()+3;
+            world->addcomment(this->getName()+"'s strength increased by 3!!! #Guarana");
+        }
         int targetX = other->GetX();
         int targetY = other->GetY();
         other->kill();
