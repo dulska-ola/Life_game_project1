@@ -94,6 +94,12 @@ void Animal::collision(Organism *other)
         this->SetY(oldY);
         return;
     }
+    if(other->getName()=="Belladonna"){
+        this->kill();
+        other->kill();
+        world->addcomment(this->getName()+" ATE BELLADONA AND DIED!!!!");
+        return;
+    }
 
     if (this->getStrength() >= other->getStrength())
     {

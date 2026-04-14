@@ -82,12 +82,20 @@ void Antelope::collision(Organism *attackedOrg)
         this->SetY(oldY);
         return;
     }
+    if (attackedOrg->getName() == "Belladonna")
+    {
+        this->kill();
+        attackedOrg->kill();
+        world->addcomment(this->getName() + " ATE BELLADONA AND DIED!!!!");
+        return;
+    }
     if (this->getStrength() >= attackedOrg->getStrength())
     {
         world->addcomment(attackedOrg->getName() + " was killed by " + this->getName());
-        if(attackedOrg->getName()=="Guarana"){
-            this->strength=this->getStrength()+3;
-            world->addcomment(this->getName()+"'s strength increased by 3!!! #Guarana");
+        if (attackedOrg->getName() == "Guarana")
+        {
+            this->strength = this->getStrength() + 3;
+            world->addcomment(this->getName() + "'s strength increased by 3!!! #Guarana");
         }
         int targetX = attackedOrg->GetX();
         int targetY = attackedOrg->GetY();

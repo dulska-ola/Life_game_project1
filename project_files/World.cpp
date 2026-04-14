@@ -12,6 +12,7 @@
 #include "Turtle.h"
 #include "Sow_thistle.h"
 #include "Guarana.h"
+#include "Belladonna.h"
 
 using namespace std;
 // bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
@@ -185,6 +186,12 @@ void World::spawnOrganisms()
     {
         getRandomFreePositions(randX, randY);
         addOrganism(new Guarana(randX, randY,0, this));
+    }
+    int bella = (rand() % 2) + 1;
+    for (int i = 0; i < bella; i++)
+    {
+        getRandomFreePositions(randX, randY);
+        addOrganism(new Belladonna(randX, randY,0, this));
     }
     int foxes = (rand() % 3) + 1;
     for (int i = 0; i < foxes; i++)
