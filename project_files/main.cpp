@@ -8,12 +8,18 @@
 #include "Human.h"
 using namespace std;
 
-bool handleInput(Human *human, bool butDidYouDie)
+bool handleInput(Human *human, bool butDidYouDie,World* world)
 {
     char key = _getch();
     if (key == 'q' || key == 'Q')
     {
         return false;
+    }
+    if (key == 's' || key == 'S') {
+        world->saveToFile("savegame.txt");
+    }
+    if (key == 'l' || key == 'L') {
+        world->loadFromFile("savegame.txt");
     }
     if (!butDidYouDie)
     {
@@ -41,7 +47,7 @@ int main()
     while (true)
     {
         myWorld.drawWorld();
-        if (!handleInput(human, isHumanDead))
+        if (!handleInput(human, isHumanDead,&myWorld))
         {
             break;
         }

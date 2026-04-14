@@ -13,6 +13,8 @@ public:
     void action() override;
     void setDirection(char direction);
     std::string getName();
+    int getPurificationState();
+    void setPurificationState(int x);
     char draw() override;
     Organism *newOrgBorn(int x, int y) override;
     ~Human() = default;

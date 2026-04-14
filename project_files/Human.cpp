@@ -85,3 +85,9 @@ Organism *Human::newOrgBorn(int babyX, int babyY)
 {
     return nullptr;
 }
+int Human::getPurificationState(){
+    return purificationState;
+}
+void Human::setPurificationState(int x){
+    purificationState=x;
+}

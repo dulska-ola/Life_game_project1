@@ -29,6 +29,7 @@ public:
     void SetY(int y),SetOldY(int y);
     bool getAliveStatus();
     int getStrength();
+    void setStrength(int x);
     int getInitiative();
     int getAge();
     void kill();

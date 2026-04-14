@@ -61,6 +61,9 @@ int Organism::getStrength()
 {
     return strength;
 }
+void Organism::setStrength(int x){
+    strength = x;
+}
 int Organism::getInitiative(){
     return initiative;
 }

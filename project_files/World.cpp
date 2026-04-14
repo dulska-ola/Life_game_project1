@@ -2,6 +2,8 @@
 #include <string>
 #include <cstdlib>
 #include <algorithm>
+#include <fstream>
+#include <sstream>
 #include "World.h"
 #include "Organism.h"
 #include "Wolf.h"
@@ -15,6 +17,7 @@
 #include "Belladonna.h"
 #include "Sosnowsky.h"
 #include "CyberSheep.h"
+#include "Human.h"
 
 using namespace std;
 // bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
@@ -91,7 +94,7 @@ void World::drawWorld()
 }
 void World::makeTurn()
 {
-    std::sort(organisms.begin(), organisms.end(), whoIsOlder);
+    sort(organisms.begin(), organisms.end(), whoIsOlder);
     int organismsCountBefore = organisms.size();
     for (int i = 0; i < organismsCountBefore; i++)
     {
@@ -187,19 +190,19 @@ void World::spawnOrganisms()
     for (int i = 0; i < guarans; i++)
     {
         getRandomFreePositions(randX, randY);
-        addOrganism(new Guarana(randX, randY,0, this));
+        addOrganism(new Guarana(randX, randY, 0, this));
     }
     int bella = (rand() % 2) + 1;
     for (int i = 0; i < bella; i++)
     {
         getRandomFreePositions(randX, randY);
-        addOrganism(new Belladonna(randX, randY,0, this));
+        addOrganism(new Belladonna(randX, randY, 0, this));
     }
     int sosnowskys = (rand() % 2) + 1;
     for (int i = 0; i < sosnowskys; i++)
     {
         getRandomFreePositions(randX, randY);
-        addOrganism(new Sosnowsky(randX, randY,0, this));
+        addOrganism(new Sosnowsky(randX, randY, 0, this));
     }
     int cybers = (rand() % 2) + 1;
     for (int i = 0; i < cybers; i++)
@@ -238,7 +241,8 @@ int World::getSpeciesNumber(string speciesName)
     }
     return sum;
 }
-std::vector<Organism*> World::getOrganisms() {
+vector<Organism *> World::getOrganisms()
+{
     return organisms;
 }
 
@@ -250,4 +254,72 @@ World::~World()
         delete organisms[i];
     }
     organisms.clear();
+}
+
+void World::saveToFile(string fileName)
+{
+    ofstream file(fileName);
+    if (!file.is_open())
+    {
+        addcomment("Couldnt open the file");
+        return;
+    }
+    file << world_width << "  " << world_height << "  " << endl;
+    for (int i = 0; i < organisms.size(); i++)
+    {
+        Organism *organ = organisms[i];
+        if (organ->getAliveStatus() == true)
+        {
+            file << organ->getName() << " " << organ->GetX() << " " << organ->GetY() << " " << organ->getStrength() << " " << organ->getAge();
+            if (organ->getName() == "Human")
+            {
+                file << " " << ((Human *)organ)->getPurificationState();
+            }
+            file << endl;
+        }
+    }
+    file.close();
+    addcomment("Game state saved to " + fileName);
+}
+void World::loadFromFile(string fileName){
+    ifstream file(fileName);
+    if (!file.is_open())
+    {
+        addcomment("Couldnt open the file");
+        return;
+    }
+    for (int i = 0; i < organisms.size(); i++) {
+        delete organisms[i];
+    }
+    organisms.clear();
+    int newWidth, newHeight;
+    file >> newWidth >> newHeight;
+    string name;
+    int x, y, strength, age;
+    while (file >> name >> x >> y >> strength >> age) {
+        Organism* newOrg = nullptr;
+        if (name == "Wolf") newOrg = new Wolf(x, y,this);
+        else if (name == "Sheep") newOrg = new Sheep(x, y, this);
+        else if (name == "Fox") newOrg = new Fox(x, y,this);
+        else if (name == "Turtle") newOrg = new Turtle(x, y, this);
+        else if (name == "Antelope") newOrg = new Antelope(x, y,this);
+        else if (name == "CyberSheep") newOrg = new CyberSheep(x, y, this);
+        else if (name == "Grass") newOrg = new Grass(x, y, age, this);
+        else if (name == "Sow_thistle") newOrg = new Sow_thistle(x, y, age, this);
+        else if (name == "Guarana") newOrg = new Guarana(x, y, age, this);
+        else if (name == "Belladonna") newOrg = new Belladonna(x, y, age, this);
+        else if (name == "Sosnowsky") newOrg = new Sosnowsky(x, y, age, this);
+        else if (name == "Human") {
+            int purificationCooling;
+            file>>purificationCooling;
+            newOrg = new Human(x, y, age, this);
+            ((Human*)newOrg)->setPurificationState(purificationCooling);
+        }
+        if (newOrg != nullptr) {
+            newOrg->setStrength(strength); // Przywracamy mu zapisaną siłę
+            addOrganism(newOrg);
+        }
+    }
+    file.close();
+    addcomment("Game loaded from " + fileName);
 }

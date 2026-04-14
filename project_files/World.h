@@ -26,4 +26,7 @@ public:
     void getRandomFreePositions(int& x, int& y);
     std::vector<Organism*> getOrganisms();
     ~World();
+
+    void saveToFile(std::string filename);
+    void loadFromFile(std::string filename);
 };
