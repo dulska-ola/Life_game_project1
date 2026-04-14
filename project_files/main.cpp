@@ -10,12 +10,20 @@ using namespace std;
 
 bool handleInput(Human *human, bool butDidYouDie,World* world)
 {
-    char key = _getch();
+    int key = _getch();
+    if (key == 224 || key == 0) 
+    {
+        key = _getch(); 
+        if (key == 72) key = 'w';  
+        else if (key == 80) key = 's';
+        else if (key == 75) key = 'a'; 
+        else if (key == 77) key = 'd'; 
+    }
     if (key == 'q' || key == 'Q')
     {
         return false;
     }
-    if (key == 's' || key == 'S') {
+    if (key == 'k' || key == 'K') {
         world->saveToFile("savegame.txt");
     }
     if (key == 'l' || key == 'L') {
