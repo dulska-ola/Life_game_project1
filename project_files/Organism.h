@@ -33,6 +33,7 @@ public:
     int getAge();
     void kill();
     void getOlder();
+    virtual bool isAnimal() { return false; }
 
     virtual ~Organism() = default;
 };

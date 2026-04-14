@@ -1,0 +1,46 @@
+#include <iostream>
+#include <string>
+#include "Organism.h"
+#include "Plant.h"
+#include "Sosnowsky.h"
+#include "World.h"
+using namespace std;
+
+Sosnowsky::Sosnowsky(int position_x, int position_y, int age, World *world) : Plant(10, position_x, position_y, 0, world) {}
+char Sosnowsky::draw()
+{
+    return '$';
+}
+string Sosnowsky::getName()
+{
+    return "Sosnowsky";
+}
+Organism *Sosnowsky::newOrgBorn(int babyX, int babyY)
+{
+    return new Sosnowsky(babyX, babyY, 0, this->world);
+}
+void Sosnowsky::action()
+{
+    int nowX = this->GetX();
+    int nowY = this->GetY();
+
+    int dx[] = {-1, 0, 1, -1, 1, -1, 0, 1};
+    int dy[] = {-1, -1, -1, 0, 0, 1, 1, 1};
+
+    for (int i = 0; i < 8; i++)
+    {
+        int checkX = nowX + dx[i];
+        int checkY = nowY + dy[i];
+
+        Organism *neighbour = world->getOrganismPossition(checkX, checkY);
+        if (neighbour != nullptr)
+        {
+            if (neighbour->isAnimal() == true)
+            {
+                world->addcomment(neighbour->getName()+" KILLED BY SOSNOWSKY (Liked Sosnowskies personal space too much)");
+                neighbour->kill();
+            }
+        }
+    }
+    Plant::action();
+}

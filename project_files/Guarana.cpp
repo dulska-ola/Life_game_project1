@@ -8,7 +8,7 @@ using namespace std;
 Guarana::Guarana(int position_x, int position_y, int age, World *world) : Plant(0, position_x, position_y, 0, world) {}
 char Guarana::draw()
 {
-    return '$';
+    return '*';
 }
 string Guarana::getName()
 {

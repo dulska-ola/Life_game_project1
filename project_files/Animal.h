@@ -12,4 +12,5 @@ public:
     void collision(Organism* attackedOrg) override;
     ~Animal() = default;
     void action() override;
+    bool isAnimal() override { return true; }
 };

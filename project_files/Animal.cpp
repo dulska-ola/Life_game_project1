@@ -94,10 +94,12 @@ void Animal::collision(Organism *other)
         this->SetY(oldY);
         return;
     }
-    if(other->getName()=="Belladonna"){
-        this->kill();
-        other->kill();
-        world->addcomment(this->getName()+" ATE BELLADONA AND DIED!!!!");
+    if(other->getName()=="Belladonna" || other->getName()=="Sosnowsky"){
+        if(this->getName() != "CyberSheep"){
+            this->kill();
+            other->kill();
+            world->addcomment(this->getName()+" ATE "+other->getName()+" AND DIED!!!!");
+        }
         return;
     }
 
