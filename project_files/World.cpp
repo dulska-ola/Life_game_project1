@@ -10,6 +10,7 @@
 #include "Fox.h"
 #include "Antelope.h"
 #include "Turtle.h"
+#include "Sow_thistle.h"
 
 using namespace std;
 // bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
@@ -141,54 +142,71 @@ void World::addcomment(string com)
         comments.erase(comments.begin());
     }
 }
-void World::getRandomFreePositions(int& randX,int& randY){
-    do {
-            randX = (rand() % (world_width-2))+1;
-            randY = (rand() % (world_height-2))+1;
-        } while (getOrganismPossition(randX, randY) != nullptr);
+void World::getRandomFreePositions(int &randX, int &randY)
+{
+    do
+    {
+        randX = (rand() % (world_width - 2)) + 1;
+        randY = (rand() % (world_height - 2)) + 1;
+    } while (getOrganismPossition(randX, randY) != nullptr);
 }
-void World::spawnOrganisms(){
+void World::spawnOrganisms()
+{
     int randX, randY;
-    getRandomFreePositions(randX,randY);
+    getRandomFreePositions(randX, randY);
 
     int wolves = (rand() % 4) + 1;
-    for (int i = 0; i < wolves; i++) {
+    for (int i = 0; i < wolves; i++)
+    {
         getRandomFreePositions(randX, randY);
         addOrganism(new Wolf(randX, randY, this));
     }
     int sheeps = (rand() % 5) + 1;
-    for (int i = 0; i < sheeps; i++) {
+    for (int i = 0; i < sheeps; i++)
+    {
         getRandomFreePositions(randX, randY);
         addOrganism(new Sheep(randX, randY, this));
     }
-    int grass = (rand() % 11) + 10; 
-    for (int i = 0; i < grass; i++) {
+    int grass = (rand() % 11) + 10;
+    for (int i = 0; i < grass; i++)
+    {
         getRandomFreePositions(randX, randY);
-        addOrganism(new Grass(randX, randY, 0, this)); 
+        addOrganism(new Grass(randX, randY, 0, this));
     }
-    int foxes = (rand() % 3) + 1; 
-    for (int i = 0; i < foxes; i++) {
+    int thistles = (rand() % 5) + 1;
+    for (int i = 0; i < thistles; i++)
+    {
         getRandomFreePositions(randX, randY);
-        addOrganism(new Fox(randX, randY, this)); 
+        addOrganism(new Sow_thistle(randX, randY, 0, this));
     }
-    int antelopes = (rand() % 3) + 1; 
-    for (int i = 0; i < antelopes; i++) {
+    int foxes = (rand() % 3) + 1;
+    for (int i = 0; i < foxes; i++)
+    {
         getRandomFreePositions(randX, randY);
-        addOrganism(new Antelope(randX, randY, this)); 
+        addOrganism(new Fox(randX, randY, this));
     }
-    int turtles = (rand() % 3) + 1; 
-    for (int i = 0; i < turtles; i++) {
+    int antelopes = (rand() % 3) + 1;
+    for (int i = 0; i < antelopes; i++)
+    {
         getRandomFreePositions(randX, randY);
-        addOrganism(new Turtle(randX, randY, this)); 
+        addOrganism(new Antelope(randX, randY, this));
+    }
+    int turtles = (rand() % 3) + 1;
+    for (int i = 0; i < turtles; i++)
+    {
+        getRandomFreePositions(randX, randY);
+        addOrganism(new Turtle(randX, randY, this));
     }
 }
-int World::getSpeciesNumber(string speciesName){
-    int sum =0;
-    for(int i=0;i<organisms.size();i++){
-        if(organisms[i]->getName()==speciesName){
+int World::getSpeciesNumber(string speciesName)
+{
+    int sum = 0;
+    for (int i = 0; i < organisms.size(); i++)
+    {
+        if (organisms[i]->getName() == speciesName)
+        {
             sum++;
         }
-
     }
     return sum;
 }
