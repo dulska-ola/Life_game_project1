@@ -31,7 +31,9 @@ int main()
 
     srand(time(NULL));
     World myWorld(60, 20);
-    Human *human = new Human(10, 10, 0, &myWorld);
+    int humanX,humanY;
+    myWorld.getRandomFreePositions(humanX,humanY);
+    Human *human = new Human(humanX, humanY, 0, &myWorld);
     myWorld.addOrganism(human);
     myWorld.spawnOrganisms();
     bool isHumanDead = false;

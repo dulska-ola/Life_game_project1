@@ -25,7 +25,7 @@ void Animal::checkingPossitions(int finalX, int finalY)
 }
 void Animal::action()
 {
-    this->oldX= this->position_x;
+    this->oldX = this->position_x;
     this->oldY = this->position_y;
     int finalX = GetX();
     int finalY = GetY();
@@ -48,27 +48,33 @@ void Animal::action()
     }
     checkingPossitions(finalX, finalY);
 }
-void Animal::collision(Organism* other){
-    if(this->getName()==other->getName()){
-        int babyX,babyY;
-        
-        if(world->getSpeciesNumber(this->getName())>=5){//where 5 is the max number of animals of one species
-            world->addcomment("There is no place for a baby "+this->getName()+" at the moment");
+void Animal::collision(Organism *other)
+{
+    if (this->getName() == other->getName())
+    {
+        int babyX, babyY;
+
+        if (world->getSpeciesNumber(this->getName()) >= 5)
+        { // where 5 is the max number of animals of one species
+            world->addcomment("There is no place for a baby " + this->getName() + " at the moment");
         }
 
-        else if(this->orgMultiplication(babyX,babyY)){
-            Organism* baby = this->newOrgBorn(babyX,babyY);
+        else if (this->orgMultiplication(babyX, babyY))
+        {
+            Organism *baby = this->newOrgBorn(babyX, babyY);
             world->addOrganism(baby);
-            world->addcomment("A new baby "+this->getName()+" was born");
+            world->addcomment("A new baby " + this->getName() + " was born");
         }
         this->SetX(oldX);
         this->SetY(oldY);
         return;
     }
-    if(other->getName()=="Antelope" && rand()%2==0){
-        int escapeX,escapeY;
-        if(this->orgMultiplication(escapeX,escapeY)){
-            world->addcomment("Antelope runs away from "+other->getName());
+    if (other->getName() == "Antelope" && rand() % 2 == 0)
+    {
+        int escapeX, escapeY;
+        if (this->orgMultiplication(escapeX, escapeY))
+        {
+            world->addcomment("Antelope runs away from " + this->getName());
             int oldAntelopeX = other->GetX();
             int oldAntelopeY = other->GetY();
 
@@ -80,6 +86,15 @@ void Animal::collision(Organism* other){
             return;
         }
     }
+
+    if (other->getName() == "Turtle" && this->getStrength() < 5)
+    {
+        world->addcomment("Turtle atacks " + this->getName() + " back");
+        this->SetX(oldX);
+        this->SetY(oldY);
+        return;
+    }
+
     if (this->getStrength() >= other->getStrength())
     {
         world->addcomment(other->getName() + " was killed by " + this->getName());
@@ -93,5 +108,5 @@ void Animal::collision(Organism* other){
     {
         world->addcomment(this->getName() + " was killed by " + other->getName());
         this->kill();
-    }    
+    }
 }
