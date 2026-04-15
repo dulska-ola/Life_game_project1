@@ -13,4 +13,5 @@ public:
     std::string getName();
     void collision(Organism* attackedOrg) override;
     ~Antelope()=default;
+    int getColor() override { return 4; }
 };

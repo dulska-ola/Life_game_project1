@@ -44,9 +44,24 @@ int World::getHeight()
 {
     return world_height;
 }
+string getAnsiColor(int code) {
+    switch (code) {
+        case 2:  return "\033[32m"; // Ciemnozielony (Żółw)
+        case 4:  return "\033[31m"; // Ciemnoczerwony (Lis)
+        case 5:  return "\033[35m"; // Magenta (Wilcza Jagoda)
+        case 6:  return "\033[33m"; // Brązowy / Ciemnożółty (Zwierzęta)
+        case 9:  return "\033[94m"; // Jasnoniebieski (Cyber-Owca)
+        case 10: return "\033[92m"; // Jasnozielony (Trawa/Rośliny)
+        case 11: return "\033[96m"; // Jasny cyjan (Człowiek)
+        case 12: return "\033[91m"; // Jasnoczerwony (Barszcz)
+        case 14: return "\033[93m"; // Żółty (Superman)
+        default: return "\033[0m";  // Reset do domyślnego koloru konsoli
+    }
+}
 void World::drawWorld()
 {
-    string game_board = "";
+    string game_board="";
+    string resetColor = "\033[0m";
     for (int i = 0; i < world_height; i++)
     {
         for (int j = 0; j < world_width; j++)
@@ -71,7 +86,9 @@ void World::drawWorld()
                 {
                     if (organisms[k]->GetX() == j && organisms[k]->GetY() == i && organisms[k]->getAliveStatus())
                     {
+                        game_board += getAnsiColor(organisms[k]->getColor());
                         game_board += organisms[k]->draw();
+                        game_board += resetColor;                       
                         drawn = true;
                         break;
                     }
@@ -85,8 +102,8 @@ void World::drawWorld()
         game_board += "\n";
     }
     system("cls");
-    cout << "Game of life by Aleksandra Dulska s 208030" << endl;
-    cout << game_board;
+    cout<<"Game of life by Aleksandra Dulska s208030"<<endl;
+    cout<<game_board;
     cout << "~~~~~~~Game updates~~~~~~~" << endl;
     for (int i = 0; i < comments.size(); i++)
     {

@@ -27,7 +27,7 @@ void Human::action()
         if (purificationState == 0)
         {
             purificationState = 10; // 5 tur działania + 5 tur ładowania
-            world->addcomment("SUPERMAN MODE ACTIVATED! (Purification)");
+            world->addcomment("SUPERMAN MODE ACTIVATED!");
         }
         else
         {
@@ -56,7 +56,7 @@ void Human::action()
     direction = ' ';
     checkingPossitions(finalX, finalY);
 
-    if (purificationState > 5)
+    if (purificationState >= 5)
     {
         int nowX = this->GetX();
         int nowY = this->GetY();
@@ -93,7 +93,7 @@ void Human::setPurificationState(int x){
     purificationState=x;
 }
 int Human::getColor(){
-    if(this->purificationState >5){
+    if(this->purificationState >=5){
         return 14;
     }
     return 11;

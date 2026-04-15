@@ -8,7 +8,7 @@
 #include "Human.h"
 using namespace std;
 
-bool handleInput(Human *human, bool butDidYouDie,World* world)
+bool handleInput(Human *&human, bool butDidYouDie,World* world)
 {
     int key = _getch();
     if (key == 224 || key == 0) 
@@ -28,6 +28,14 @@ bool handleInput(Human *human, bool butDidYouDie,World* world)
     }
     if (key == 'l' || key == 'L') {
         world->loadFromFile("savegame.txt");
+
+        vector<Organism*> organisms = world->getOrganisms();
+        for(int i=0;i<organisms.size();i++){
+            if(organisms[i]->getName()=="Human"){
+                human = (Human*) organisms[i];
+                break;
+            }
+        }
     }
     if (!butDidYouDie)
     {

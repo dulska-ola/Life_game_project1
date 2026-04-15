@@ -11,4 +11,5 @@ public:
     char draw() override;
     std::string getName();
     ~Sheep()=default;
+    int getColor() override { return 15; }
 };
