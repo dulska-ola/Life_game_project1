@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <fstream>
 #include <sstream>
+#include <Windows.h>
 #include "World.h"
 #include "Organism.h"
 #include "Wolf.h"

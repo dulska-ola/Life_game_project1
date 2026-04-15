@@ -1,6 +1,7 @@
 #pragma once
 #include "Plant.h"
 #include <iostream>
+#include <Windows.h>
 
 class Sosnowsky : public Plant
 {
@@ -11,4 +12,5 @@ public:
     std::string getName();
     void action() override;
     ~Sosnowsky() = default;
+    int getColor() override { return 12; }
 };

@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <string>
+#include <Windows.h>
 #include "Organism.h"
 #include "Human.h"
 #include "World.h"
@@ -90,4 +91,10 @@ int Human::getPurificationState(){
 }
 void Human::setPurificationState(int x){
     purificationState=x;
+}
+int Human::getColor(){
+    if(this->purificationState >5){
+        return 14;
+    }
+    return 11;
 }

@@ -2,6 +2,7 @@
 #include <iostream>
 #include "Organism.h"
 #include "Animal.h"
+#include <Windows.h>
 
 class Fox : public Animal
 {
@@ -12,4 +13,5 @@ public:
     void action() override;
     std::string getName();
     ~Fox()=default;
+    int getColor() override { return 4; }
 };

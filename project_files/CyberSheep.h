@@ -2,6 +2,7 @@
 #include <iostream>
 #include "Organism.h"
 #include "Animal.h"
+#include <Windows.h>
 
 class CyberSheep : public Animal
 {
@@ -13,4 +14,5 @@ public:
     void action() override;
     void collision(Organism* other) override;
     ~CyberSheep()=default;
+    int getColor() override { return 9; }
 };

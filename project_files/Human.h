@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <string>
+#include <Windows.h>
 #include "Animal.h"
 
 class Human : public Animal
@@ -17,5 +18,6 @@ public:
     void setPurificationState(int x);
     char draw() override;
     Organism *newOrgBorn(int x, int y) override;
+    int getColor() override;
     ~Human() = default;
 };

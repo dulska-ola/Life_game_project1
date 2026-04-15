@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <string>
+#include <Windows.h>
 
 class World;
 
@@ -35,6 +36,6 @@ public:
     void kill();
     void getOlder();
     virtual bool isAnimal() { return false; }
-
+    virtual int getColor() { return 15; }
     virtual ~Organism() = default;
 };

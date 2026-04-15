@@ -1,6 +1,7 @@
 #pragma once
 #include "Plant.h"
 #include <iostream>
+#include <Windows.h>
 
 class Belladonna : public Plant
 {
@@ -10,4 +11,5 @@ public:
     char draw() override;
     std::string getName();
     ~Belladonna() = default;
+    int getColor() override { return 5; }
 };

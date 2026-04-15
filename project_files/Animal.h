@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <string>
+#include <Windows.h>
 #include "Organism.h"
 
 class Animal : public Organism
@@ -13,4 +14,5 @@ public:
     ~Animal() = default;
     void action() override;
     bool isAnimal() override { return true; }
+    int getColor() override { return 6; }
 };

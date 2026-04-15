@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include "Organism.h"
+#include <windows.h>
 
 class Plant : public Organism
 {
@@ -11,4 +12,5 @@ public:
     void action() override;
     void collision(Organism *attackedOrg) override;
     ~Plant() = default;
+    int getColor() override { return 10; }
 };
