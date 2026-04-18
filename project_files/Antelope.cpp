@@ -3,8 +3,10 @@
 #include "Antelope.h"
 #include "World.h"
 using namespace std;
+#define AntelopeStrength 4
+#define AntelopeInitiative 4
 
-Antelope::Antelope(int x, int y, World *world) : Animal(4, 4, x, y, 0, world) {}
+Antelope::Antelope(int x, int y, World *world) : Animal(AntelopeStrength, AntelopeInitiative, x, y, 0, world) {}
 char Antelope::draw()
 {
     return 'A';
@@ -24,21 +26,20 @@ void Antelope::action()
     int finalX = GetX();
     int finalY = GetY();
     int direction = rand() % 4;
-    if (direction == 0)
+    switch (direction)
     {
+    case 0:
         finalX = finalX + 2;
-    }
-    else if (direction == 1)
-    {
+        break;
+    case 1:
         finalX = finalX - 2;
-    }
-    else if (direction == 2)
-    {
+        break;
+    case 2:
         finalY = finalY + 2;
-    }
-    else if (direction == 3)
-    {
+        break;
+    case 3:
         finalY = finalY - 2;
+        break;
     }
     checkingPossitions(finalX, finalY);
 }
@@ -46,21 +47,7 @@ void Antelope::collision(Organism *attackedOrg)
 {
     if (this->getName() == attackedOrg->getName())
     {
-        int babyX, babyY;
-
-        if (world->getSpeciesNumber(this->getName()) >= 5)
-        { 
-            world->addcomment("There is no place for a baby " + this->getName() + " at the moment");
-        }
-        else if (this->orgMultiplication(babyX, babyY))
-        {
-            Organism *baby = this->newOrgBorn(babyX, babyY);
-            world->addOrganism(baby);
-            world->addcomment("A new baby " + this->getName() + " was born");
-        }
-        
-        this->SetX(oldX);
-        this->SetY(oldY);
+        Animal::collision(attackedOrg);
         return;
     }
 
