@@ -2,6 +2,7 @@
 #include <iostream>
 #include "Organism.h"
 #include "Animal.h"
+#define SheepDefaultColor 15
 
 class Sheep : public Animal
 {
@@ -11,5 +12,5 @@ public:
     char draw() override;
     std::string getName();
     ~Sheep()=default;
-    int getColor() override { return 15; }
+    int getColor() override { return SheepDefaultColor; }
 };

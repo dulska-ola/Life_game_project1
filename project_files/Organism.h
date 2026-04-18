@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <Windows.h>
+#define DefaultOrganismColor 15
 
 class World;
 
@@ -36,6 +37,6 @@ public:
     void kill();
     void getOlder();
     virtual bool isAnimal() { return false; }
-    virtual int getColor() { return 15; }
+    virtual int getColor() { return DefaultOrganismColor; }
     virtual ~Organism() = default;
 };

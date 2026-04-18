@@ -3,6 +3,7 @@
 #include "Organism.h"
 #include "Animal.h"
 #include <Windows.h>
+#define CyberSheepDefaultColor 9
 
 class CyberSheep : public Animal
 {
@@ -14,5 +15,5 @@ public:
     void action() override;
     void collision(Organism* other) override;
     ~CyberSheep()=default;
-    int getColor() override { return 9; }
+    int getColor() override { return CyberSheepDefaultColor; }
 };

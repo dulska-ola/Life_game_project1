@@ -3,6 +3,7 @@
 #include "Organism.h"
 #include "Animal.h"
 #include <Windows.h>
+#define TurtleDefaultColor 2
 
 class Turtle : public Animal
 {
@@ -13,5 +14,5 @@ public:
     void action() override;
     std::string getName();
     ~Turtle()=default;
-    int getColor() override { return 2; }
+    int getColor() override { return TurtleDefaultColor; }
 };

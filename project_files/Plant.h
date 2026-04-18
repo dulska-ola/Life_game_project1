@@ -2,6 +2,7 @@
 #include <iostream>
 #include "Organism.h"
 #include <Windows.h>
+#define DefaultPlantColor 10
 
 class Plant : public Organism
 {
@@ -12,5 +13,5 @@ public:
     void action() override;
     void collision(Organism *attackedOrg) override;
     ~Plant() = default;
-    int getColor() override { return 10; }
+    int getColor() override { return DefaultPlantColor; }
 };

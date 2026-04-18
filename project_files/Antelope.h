@@ -2,6 +2,7 @@
 #include <iostream>
 #include "Organism.h"
 #include "Animal.h"
+#define AntelopeDefaultColor 4
 
 class Antelope : public Animal
 {
@@ -13,5 +14,5 @@ public:
     std::string getName();
     void collision(Organism* attackedOrg) override;
     ~Antelope()=default;
-    int getColor() override { return 4; }
+    int getColor() override { return AntelopeDefaultColor; }
 };

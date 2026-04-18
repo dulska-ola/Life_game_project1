@@ -2,6 +2,7 @@
 #include "Plant.h"
 #include <iostream>
 #include <Windows.h>
+#define BelladonnaDefaultColor 5
 
 class Belladonna : public Plant
 {
@@ -11,5 +12,5 @@ public:
     char draw() override;
     std::string getName();
     ~Belladonna() = default;
-    int getColor() override { return 5; }
+    int getColor() override { return BelladonnaDefaultColor; }
 };
