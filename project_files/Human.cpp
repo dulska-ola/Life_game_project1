@@ -113,7 +113,7 @@ void Human::setPurificationState(int x)
 }
 int Human::getColor()
 {
-    if (this->purificationState >= PurificationEffectLength)
+    if (this->purificationState > PurificationEffectLength)
     {
         return SupermanColor;
     }
