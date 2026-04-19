@@ -22,8 +22,27 @@ std::string Human::getName()
 {
     return "Human";
 }
-void Human::action()
-{
+void Human::HandleSupermanAura(){
+    int nowX = this->GetX();
+        int nowY = this->GetY();
+
+        int dx[] = {-1, 0, 1, -1, 1, -1, 0, 1};
+        int dy[] = {-1, -1, -1, 0, 0, 1, 1, 1};
+
+        for (int i = 0; i < 8; i++)
+        {
+            int checkX = nowX + dx[i];
+            int checkY = nowY + dy[i];
+
+            Organism *neighbour = world->getOrganismPossition(checkX, checkY);
+            if (neighbour != nullptr)
+            {
+                world->addcomment(neighbour->getName() + " KILLED BY SUPERMAN(not enough aura)");
+                neighbour->kill();
+            }
+        }
+}
+void Human::PurificationActivation(){
     if ((direction == 'p' || direction == 'P'))
     {
         if (purificationState == 0)
@@ -35,7 +54,12 @@ void Human::action()
         {
             world->addcomment("Purification is on cooldown! Wait " + std::to_string(purificationState) + " turns.");
         }
+        direction = ' ';
     }
+}
+void Human::action()
+{
+    PurificationActivation();
 
     int finalX = GetX();
     int finalY = GetY();
@@ -60,24 +84,7 @@ void Human::action()
 
     if (purificationState >= 5)
     {
-        int nowX = this->GetX();
-        int nowY = this->GetY();
-
-        int dx[] = {-1, 0, 1, -1, 1, -1, 0, 1};
-        int dy[] = {-1, -1, -1, 0, 0, 1, 1, 1};
-
-        for (int i = 0; i < 8; i++)
-        {
-            int checkX = nowX + dx[i];
-            int checkY = nowY + dy[i];
-
-            Organism *neighbour = world->getOrganismPossition(checkX, checkY);
-            if (neighbour != nullptr)
-            {
-                world->addcomment(neighbour->getName() + " KILLED BY SUPERMAN(not enough aura)");
-                neighbour->kill();
-            }
-        }
+       HandleSupermanAura();
     }
     if (purificationState > 0)
     {
