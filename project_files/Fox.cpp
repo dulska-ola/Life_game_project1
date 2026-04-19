@@ -29,27 +29,27 @@ void Fox::action()
         int finalX = GetX();
         int finalY = GetY();
         int direction = rand() % 4;
-        if (direction == 0)
+        switch (direction)
         {
+        case 0:
             finalX = finalX + 1;
-        }
-        else if (direction == 1)
-        {
+            break;
+        case 1:
             finalX = finalX - 1;
-        }
-        else if (direction == 2)
-        {
+            break;
+        case 2:
             finalY = finalY + 1;
-        }
-        else if (direction == 3)
-        {
+            break;
+        case 3:
             finalY = finalY - 1;
+            break;
         }
+        
         Organism *isSomebodyThere = world->getOrganismPossition(finalX, finalY);
         if (isSomebodyThere == nullptr || isSomebodyThere->getStrength() <= this->getStrength())
         {
             checkingPossitions(finalX, finalY);
-            return;        
+            return;
         }
     }
     world->addcomment("Fox stayed in place to avoid danger");

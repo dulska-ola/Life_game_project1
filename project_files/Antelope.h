@@ -12,7 +12,7 @@ public:
     char draw() override;
     void action() override;
     std::string getName();
-    void collision(Organism* attackedOrg) override;
-    ~Antelope()=default;
+    void collision(Organism *attackedOrg) override;
+    ~Antelope() = default;
     int getColor() override { return AntelopeDefaultColor; }
 };

@@ -21,16 +21,21 @@ Organism *Sow_thistle::newOrgBorn(int babyX, int babyY)
 {
     return new Sow_thistle(babyX, babyY, 0, this->world);
 }
-void Sow_thistle::action(){
-    if (this->getAge() < minAgetoMove) return;
-    for (int i=0;i<ChancesToSpread;i++){
+void Sow_thistle::action()
+{
+    if (this->getAge() < minAgetoMove)
+        return;
+    for (int i = 0; i < ChancesToSpread; i++)
+    {
         int spreadChance = rand() % SpreadProbability;
-        if(spreadChance==0){
+        if (spreadChance == 0)
+        {
             int newX = this->GetX();
             int newY = this->GetY();
 
-            if(this->FindFreeAdjacentSpot(newX,newY)){
-                Organism* babySowThistle = new Sow_thistle(newX,newY,0,world);
+            if (this->FindFreeAdjacentSpot(newX, newY))
+            {
+                Organism *babySowThistle = new Sow_thistle(newX, newY, 0, world);
                 world->addOrganism(babySowThistle);
             }
         }

@@ -19,23 +19,12 @@
 #include "Sosnowsky.h"
 #include "CyberSheep.h"
 #include "Human.h"
-/*spawnSpecificOrganism("Wolf", (rand() % 4) + 1);
-    spawnSpecificOrganism("Sheep", (rand() % 5) + 1);
-    spawnSpecificOrganism("Grass", (rand() % 11) + 10);
-    spawnSpecificOrganism("Sow_thistle", (rand() % 5) + 1);
-    spawnSpecificOrganism("Guarana", (rand() % 4) + 1);
-    spawnSpecificOrganism("Belladonna", (rand() % 2) + 1);
-    spawnSpecificOrganism("Sosnowsky", (rand() % 2) + 1);
-    spawnSpecificOrganism("CyberSheep", (rand() % 2) + 1);
-    spawnSpecificOrganism("Fox", (rand() % 3) + 1);
-    spawnSpecificOrganism("Antelope", (rand() % 3) + 1);
-    spawnSpecificOrganism("Turtle", (rand() % 3) + 1);*/
 
 #define WolfAppearanceChance 4
 #define SheepAppearanceChance 5
 #define GrassAppearanceChance 11
 #define SowThistleAppearanceChance 5
-#define GuaranaAppearanceChance 4 
+#define GuaranaAppearanceChance 4
 #define BelladonnaAppearanceChance 2
 #define SosnowskyAppearanceChance 2
 #define CyberSheepAppearanceChance 2
@@ -274,7 +263,6 @@ vector<Organism *> World::getOrganisms()
 
 World::~World()
 {
-    // memory deallocation
     for (int i = 0; i < organisms.size(); i++)
     {
         delete organisms[i];
@@ -296,7 +284,7 @@ void World::saveToFile(string fileName)
         Organism *organ = organisms[i];
         if (organ->getAliveStatus() == true)
         {
-            file << organ->getName() << " " << organ->GetX() << " " << organ->GetY() << " " << organ->getStrength() << " " << organ->getAge();
+            file << organ->getName() << " " << organ->GetX() << " " << organ->GetY() << " " << organ->getStrength()<<" "<<organ->getInitiative() << " " << organ->getAge();
             if (organ->getName() == "Human")
             {
                 file << " " << ((Human *)organ)->getPurificationState();
@@ -323,12 +311,11 @@ void World::loadFromFile(string fileName)
     organisms.clear();
     comments.clear();
 
-
     int newWidth, newHeight;
     file >> newWidth >> newHeight;
     string name;
-    int x, y, strength, age;
-    while (file >> name >> x >> y >> strength >> age)
+    int x, y, strength,initiative, age;
+    while (file >> name >> x >> y >> strength>>initiative >> age)
     {
         Organism *newOrg = nullptr;
         if (name == "Human")
@@ -338,8 +325,9 @@ void World::loadFromFile(string fileName)
             newOrg = new Human(x, y, age, this);
             ((Human *)newOrg)->setPurificationState(purificationCooling);
         }
-        else{
-            newOrg = createSpecificOrganism(name,x,y,age);
+        else
+        {
+            newOrg = createSpecificOrganism(name, x, y, age);
         }
         if (newOrg != nullptr)
         {

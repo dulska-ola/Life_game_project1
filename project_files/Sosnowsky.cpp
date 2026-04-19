@@ -20,7 +20,8 @@ Organism *Sosnowsky::newOrgBorn(int babyX, int babyY)
 {
     return new Sosnowsky(babyX, babyY, 0, this->world);
 }
-void Sosnowsky::killAllAnimalsAround(){
+void Sosnowsky::killAllAnimalsAround()
+{
     int nowX = this->GetX();
     int nowY = this->GetY();
 
@@ -37,7 +38,7 @@ void Sosnowsky::killAllAnimalsAround(){
         {
             if (neighbour->isAnimal() == true && neighbour->getName() != "CyberSheep")
             {
-                world->addcomment(neighbour->getName()+" KILLED BY SOSNOWSKY (Liked Sosnowskies personal space too much)");
+                world->addcomment(neighbour->getName() + " KILLED BY SOSNOWSKY (Liked Sosnowskies personal space too much)");
                 neighbour->kill();
             }
         }

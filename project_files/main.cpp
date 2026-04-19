@@ -8,31 +8,39 @@
 #include "Human.h"
 using namespace std;
 
-bool handleInput(Human *&human, bool butDidYouDie,World* world)
+bool handleInput(Human *&human, bool butDidYouDie, World *world)
 {
     int key = _getch();
-    if (key == 224 || key == 0) 
+    if (key == 224 || key == 0)
     {
-        key = _getch(); 
-        if (key == 72) key = 'w';  
-        else if (key == 80) key = 's';
-        else if (key == 75) key = 'a'; 
-        else if (key == 77) key = 'd'; 
+        key = _getch();
+        if (key == 72)
+            key = 'w';
+        else if (key == 80)
+            key = 's';
+        else if (key == 75)
+            key = 'a';
+        else if (key == 77)
+            key = 'd';
     }
     if (key == 'q' || key == 'Q')
     {
         return false;
     }
-    if (key == 'k' || key == 'K') {
+    if (key == 'k' || key == 'K')
+    {
         world->saveToFile("savegame.txt");
     }
-    if (key == 'l' || key == 'L') {
+    if (key == 'l' || key == 'L')
+    {
         world->loadFromFile("savegame.txt");
 
-        vector<Organism*> organisms = world->getOrganisms();
-        for(int i=0;i<organisms.size();i++){
-            if(organisms[i]->getName()=="Human"){
-                human = (Human*) organisms[i];
+        vector<Organism *> organisms = world->getOrganisms();
+        for (int i = 0; i < organisms.size(); i++)
+        {
+            if (organisms[i]->getName() == "Human")
+            {
+                human = (Human *)organisms[i];
                 break;
             }
         }
@@ -52,9 +60,9 @@ int main()
     SetConsoleCursorInfo(consoleHandle, &info);
 
     srand(time(NULL));
-    World myWorld(60, 20);
-    int humanX,humanY;
-    myWorld.getRandomFreePositions(humanX,humanY);
+    World myWorld(80, 20);
+    int humanX, humanY;
+    myWorld.getRandomFreePositions(humanX, humanY);
     Human *human = new Human(humanX, humanY, 0, &myWorld);
     myWorld.addOrganism(human);
     myWorld.spawnOrganisms();
@@ -63,7 +71,7 @@ int main()
     while (true)
     {
         myWorld.drawWorld();
-        if (!handleInput(human, isHumanDead,&myWorld))
+        if (!handleInput(human, isHumanDead, &myWorld))
         {
             break;
         }

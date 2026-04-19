@@ -4,7 +4,6 @@
 #include <Windows.h>
 #define SosnowskyDefaultColor 12
 
-
 class Sosnowsky : public Plant
 {
 public:

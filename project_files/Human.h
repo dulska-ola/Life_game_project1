@@ -10,6 +10,7 @@ protected:
     char direction;
     int purificationState;
     void PurificationActivation();
+
 public:
     Human(int position_x, int position_y, int age, World *world);
     void action() override;

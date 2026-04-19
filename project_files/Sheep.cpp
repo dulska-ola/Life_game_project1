@@ -3,7 +3,7 @@
 #include "Sheep.h"
 using namespace std;
 
-Sheep::Sheep(int x, int y, World *world) : Animal(4, 4, x, y,0, world) {}
+Sheep::Sheep(int x, int y, World *world) : Animal(4, 4, x, y, 0, world) {}
 char Sheep::draw()
 {
     return 'S';

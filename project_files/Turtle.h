@@ -13,6 +13,6 @@ public:
     char draw() override;
     void action() override;
     std::string getName();
-    ~Turtle()=default;
+    ~Turtle() = default;
     int getColor() override { return TurtleDefaultColor; }
 };

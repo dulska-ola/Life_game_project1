@@ -5,7 +5,6 @@
 #include <Windows.h>
 #define FoxDefaultColor 4
 
-
 class Fox : public Animal
 {
 public:
@@ -14,6 +13,6 @@ public:
     char draw() override;
     void action() override;
     std::string getName();
-    ~Fox()=default;
+    ~Fox() = default;
     int getColor() override { return FoxDefaultColor; }
 };

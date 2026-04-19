@@ -1,49 +1,68 @@
 60  20  
-Fox 33 2 3 4
-Fox 55 12 3 4
-Wolf 2 17 9 4
-Wolf 10 15 9 4
-Wolf 32 6 9 4
-Wolf 45 8 9 4
-Sheep 50 17 4 4
-Sheep 37 9 4 4
-Human 3 6 5 4 0
-Antelope 8 4 4 4
-Antelope 22 16 4 4
-Antelope 23 7 4 4
-CyberSheep 23 1 11 4
-CyberSheep 52 13 11 4
-Turtle 3 10 2 4
-Turtle 36 4 2 4
-Grass 6 3 0 4
-Grass 48 7 0 4
-Grass 2 13 0 4
-Grass 51 1 0 4
-Grass 22 5 0 4
-Grass 17 6 0 4
-Grass 38 6 0 4
-Grass 31 13 0 4
-Grass 41 2 0 4
-Sow_thistle 4 14 0 4
-Sow_thistle 26 2 0 4
-Sow_thistle 26 14 0 4
-Sow_thistle 17 10 0 4
-Sow_thistle 24 16 0 4
-Guarana 12 9 0 4
-Guarana 19 10 0 4
-Grass 17 17 0 4
-Grass 10 8 0 4
-Grass 18 17 0 4
-Grass 30 15 0 4
-Grass 15 6 0 4
-Grass 19 17 0 4
-Grass 20 3 0 4
-Grass 44 18 0 4
-Sosnowsky 51 13 10 4
-Belladonna 6 15 99 4
-Guarana 28 16 0 4
-Guarana 13 4 0 4
-Grass 58 5 0 4
-Grass 18 16 0 1
-Grass 22 4 0 1
-Grass 15 5 0 0
+Fox 58 3 3 7 40
+Fox 44 2 3 7 40
+Fox 29 7 3 7 40
+Wolf 8 12 9 5 40
+CyberSheep 13 16 11 4 40
+CyberSheep 9 18 11 4 40
+Antelope 55 12 7 4 40
+Human 40 11 5 4 40 0
+Sheep 35 11 7 4 40
+Sheep 4 16 4 4 40
+Turtle 22 9 2 1 40
+Grass 17 18 0 0 40
+Grass 6 2 0 0 40
+Sow_thistle 2 9 0 0 40
+Guarana 24 1 0 0 40
+Grass 9 16 0 0 40
+Grass 2 6 0 0 40
+Belladonna 2 13 99 0 40
+Grass 15 16 0 0 40
+Grass 24 14 0 0 40
+Grass 16 16 0 0 40
+Guarana 53 9 0 0 40
+Sow_thistle 1 11 0 0 40
+Sow_thistle 31 2 0 0 40
+Belladonna 36 16 99 0 40
+Grass 41 2 0 0 40
+Grass 2 4 0 0 40
+Sow_thistle 1 10 0 0 37
+Sow_thistle 1 8 0 0 34
+Grass 24 13 0 0 33
+Grass 2 5 0 0 33
+Grass 2 3 0 0 31
+Grass 6 1 0 0 31
+Grass 48 3 0 0 30
+Grass 24 12 0 0 30
+Sow_thistle 1 9 0 0 28
+Grass 25 12 0 0 27
+Sow_thistle 2 8 0 0 25
+Grass 2 2 0 0 24
+Grass 25 11 0 0 24
+Guarana 53 8 0 0 23
+Guarana 54 8 0 0 21
+Grass 2 1 0 0 18
+Sow_thistle 1 7 0 0 17
+Sow_thistle 1 12 0 0 16
+Sow_thistle 2 7 0 0 16
+Sow_thistle 30 1 0 0 15
+Grass 24 11 0 0 13
+Sow_thistle 2 10 0 0 12
+Sow_thistle 2 12 0 0 10
+Sow_thistle 1 6 0 0 10
+Belladonna 36 15 99 0 10
+Grass 3 4 0 0 9
+Sow_thistle 3 8 0 0 9
+Sow_thistle 3 6 0 0 9
+Sow_thistle 29 1 0 0 9
+Sow_thistle 1 5 0 0 7
+Grass 25 13 0 0 6
+Grass 7 1 0 0 5
+Grass 3 2 0 0 5
+Sow_thistle 28 1 0 0 5
+Grass 15 15 0 0 3
+Sow_thistle 2 11 0 0 3
+Sow_thistle 1 4 0 0 3
+Grass 9 15 0 0 2
+Grass 26 11 0 0 2
+Sow_thistle 3 10 0 0 1

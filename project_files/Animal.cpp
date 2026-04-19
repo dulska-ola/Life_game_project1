@@ -54,7 +54,7 @@ void Animal::handleBreeding(Organism *other)
 {
     int babyX, babyY;
     if (world->getSpeciesNumber(this->getName()) >= MAX_N_OF_ANIMALS_OF_ONE_SPECIES)
-    { // where 5 is the max number of animals of one species
+    { 
         world->addcomment("There is no place for a baby " + this->getName() + " at the moment");
     }
     else if (this->FindFreeAdjacentSpot(babyX, babyY))

@@ -11,6 +11,6 @@ public:
     Organism *newOrgBorn(int x, int y) override;
     char draw() override;
     std::string getName();
-    ~Sheep()=default;
+    ~Sheep() = default;
     int getColor() override { return SheepDefaultColor; }
 };
