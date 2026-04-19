@@ -55,7 +55,7 @@ void Antelope::collision(Organism *attackedOrg)
     if (runAway == 0 && attackedOrg->getStrength() > 0)
     {
         int escapeX, escapeY;
-        if (this->orgMultiplication(escapeX, escapeY))
+        if (this->FindFreeAdjacentSpot(escapeX, escapeY))
         {
             world->addcomment("Antelope runs away from " + attackedOrg->getName());
             this->SetX(escapeX);

@@ -23,7 +23,7 @@ public:
     virtual void collision(Organism *attackedOrg)=0;
     virtual char draw() = 0;
     virtual std::string getName()=0;
-    bool orgMultiplication(int& newX, int& newY);
+    bool FindFreeAdjacentSpot(int& newX, int& newY);
     virtual Organism* newOrgBorn(int x, int y) = 0;
     int GetX(),GetOldX();
     int GetY(),GetOldY();

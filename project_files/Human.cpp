@@ -5,8 +5,13 @@
 #include "Organism.h"
 #include "Human.h"
 #include "World.h"
-
-Human::Human(int position_x, int position_y, int age, World *world) : Animal(5, 4, position_x, position_y, age, world) {
+#define HumanStrength 5
+#define HumanInitiative 4
+#define PurificationProcess 10  //5 turns active and 5 turns of cooldown
+#define PurificationEffectLength 5
+#define SupermanColor 14
+#define HumanColor 11
+Human::Human(int position_x, int position_y, int age, World *world) : Animal(HumanStrength, HumanInitiative, position_x, position_y, age, world) {
     this->purificationState =0;
 }
 
@@ -28,7 +33,7 @@ void Human::HandleSupermanAura(){
 
         int dx[] = {-1, 0, 1, -1, 1, -1, 0, 1};
         int dy[] = {-1, -1, -1, 0, 0, 1, 1, 1};
-
+        //8 because we are checnik 8 directions(with diagonals)
         for (int i = 0; i < 8; i++)
         {
             int checkX = nowX + dx[i];
@@ -47,7 +52,7 @@ void Human::PurificationActivation(){
     {
         if (purificationState == 0)
         {
-            purificationState = 10; // 5 tur działania + 5 tur ładowania
+            purificationState = PurificationProcess; // 5 tur działania + 5 tur ładowania
             world->addcomment("SUPERMAN MODE ACTIVATED!");
         }
         else
@@ -82,7 +87,7 @@ void Human::action()
     direction = ' ';
     checkingPossitions(finalX, finalY);
 
-    if (purificationState >= 5)
+    if (purificationState >= PurificationEffectLength)
     {
        HandleSupermanAura();
     }
@@ -102,8 +107,8 @@ void Human::setPurificationState(int x){
     purificationState=x;
 }
 int Human::getColor(){
-    if(this->purificationState >=5){
-        return 14;
+    if(this->purificationState >=PurificationEffectLength){
+        return SupermanColor;
     }
-    return 11;
+    return HumanColor;
 }

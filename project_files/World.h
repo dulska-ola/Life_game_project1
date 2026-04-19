@@ -26,7 +26,9 @@ public:
     void getRandomFreePositions(int& x, int& y);
     std::vector<Organism*> getOrganisms();
     ~World();
-
+    std::string prepareBoardBeforeDrawing(int x,int y);
     void saveToFile(std::string filename);
     void loadFromFile(std::string filename);
+    void spawnSpecificOrganism(std::string name, int count);
+    Organism* createSpecificOrganism(std::string name, int x, int y, int age);
 };

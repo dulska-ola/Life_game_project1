@@ -15,4 +15,5 @@ public:
     void action() override;
     ~Sosnowsky() = default;
     int getColor() override { return SosnowskyDefaultColor; }
+    void killAllAnimalsAround();
 };

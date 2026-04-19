@@ -2,8 +2,10 @@
 #include <cstdlib>
 #include "Wolf.h"
 using namespace std;
+#define WolfStrength 9
+#define WolfInitiative 5
 
-Wolf::Wolf(int position_x, int position_y, World *world) : Animal(9, 5, position_x, position_y, 0, world) {}
+Wolf::Wolf(int position_x, int position_y, World *world) : Animal(WolfStrength, WolfInitiative, position_x, position_y, 0, world) {}
 
 char Wolf::draw()
 {

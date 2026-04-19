@@ -19,10 +19,33 @@
 #include "Sosnowsky.h"
 #include "CyberSheep.h"
 #include "Human.h"
+/*spawnSpecificOrganism("Wolf", (rand() % 4) + 1);
+    spawnSpecificOrganism("Sheep", (rand() % 5) + 1);
+    spawnSpecificOrganism("Grass", (rand() % 11) + 10);
+    spawnSpecificOrganism("Sow_thistle", (rand() % 5) + 1);
+    spawnSpecificOrganism("Guarana", (rand() % 4) + 1);
+    spawnSpecificOrganism("Belladonna", (rand() % 2) + 1);
+    spawnSpecificOrganism("Sosnowsky", (rand() % 2) + 1);
+    spawnSpecificOrganism("CyberSheep", (rand() % 2) + 1);
+    spawnSpecificOrganism("Fox", (rand() % 3) + 1);
+    spawnSpecificOrganism("Antelope", (rand() % 3) + 1);
+    spawnSpecificOrganism("Turtle", (rand() % 3) + 1);*/
+
+#define WolfAppearanceChance 4
+#define SheepAppearanceChance 5
+#define GrassAppearanceChance 11
+#define SowThistleAppearanceChance 5
+#define GuaranaAppearanceChance 4 
+#define BelladonnaAppearanceChance 2
+#define SosnowskyAppearanceChance 2
+#define CyberSheepAppearanceChance 2
+#define FoxAppearanceChance 3
+#define AntelopeAppearanceChance 3
+#define TurtleAppearanceChance 3
+
+#define MaxNumberofCommentsOnScreen 7
 
 using namespace std;
-// bedzie trzeba dodac wpisywanie organismow do vectora, na razie nie mamy jeszcze zbytnio jak sie do nich odniesc
-// uzupelnienie makeTurn, na razie nie mamy klasy human wiec tez nie mamy do czego sie odniesc
 
 bool whoIsOlder(Organism *a, Organism *b)
 {
@@ -44,66 +67,70 @@ int World::getHeight()
 {
     return world_height;
 }
-string getAnsiColor(int code) {
-    switch (code) {
-        case 2:  return "\033[32m"; // Ciemnozielony (Żółw)
-        case 4:  return "\033[31m"; // Ciemnoczerwony (Lis)
-        case 5:  return "\033[35m"; // Magenta (Wilcza Jagoda)
-        case 6:  return "\033[33m"; // Brązowy / Ciemnożółty (Zwierzęta)
-        case 9:  return "\033[94m"; // Jasnoniebieski (Cyber-Owca)
-        case 10: return "\033[92m"; // Jasnozielony (Trawa/Rośliny)
-        case 11: return "\033[96m"; // Jasny cyjan (Człowiek)
-        case 12: return "\033[91m"; // Jasnoczerwony (Barszcz)
-        case 14: return "\033[93m"; // Żółty (Superman)
-        default: return "\033[0m";  // Reset do domyślnego koloru konsoli
+string getAnsiColor(int code)
+{
+    switch (code)
+    {
+    case 2:
+        return "\033[32m"; // Ciemnozielony (Żółw)
+    case 4:
+        return "\033[31m"; // Ciemnoczerwony (Lis)
+    case 5:
+        return "\033[35m"; // Magenta (Belladonna)
+    case 6:
+        return "\033[33m"; // Brązowy / Ciemnożółty (Animals)
+    case 9:
+        return "\033[94m"; // Jasnoniebieski (Cyber Owca)
+    case 10:
+        return "\033[92m"; // Jasnozielony (Roślinki)
+    case 11:
+        return "\033[96m"; // Jasny cyjan (Human)
+    case 12:
+        return "\033[91m"; // Jasnoczerwony (Sosnowsky)
+    case 14:
+        return "\033[93m"; // Żółty (Superman)
+    default:
+        return "\033[0m"; // Reset do domyślnego koloru konsoli
     }
+}
+string World::prepareBoardBeforeDrawing(int j, int i)
+{
+    if ((i == 0 && j == 0) || (i == 0 && j == world_width - 1) ||
+        (i == world_height - 1 && j == 0) || (i == world_height - 1 && j == world_width - 1))
+    {
+        return "+";
+    }
+    if (i == 0 || i == world_height - 1)
+    {
+        return "-";
+    }
+    if (j == 0 || j == world_width - 1)
+    {
+        return "|";
+    }
+    Organism *org = getOrganismPossition(j, i);
+    if (org != nullptr && org->getAliveStatus() == true)
+    {
+        string resetColor = "\033[0m";
+        return getAnsiColor(org->getColor()) + string(1, org->draw()) + resetColor;
+    }
+    return " ";
 }
 void World::drawWorld()
 {
-    string game_board="";
+    string game_board = "";
     string resetColor = "\033[0m";
     for (int i = 0; i < world_height; i++)
     {
         for (int j = 0; j < world_width; j++)
         {
-            if ((i == 0 && j == 0) || (i == 0 && j == world_width - 1) ||
-                (i == world_height - 1 && j == 0) || (i == world_height - 1 && j == world_width - 1))
-            {
-                game_board += "+";
-            }
-            else if (i == 0 || i == world_height - 1)
-            {
-                game_board += "-";
-            }
-            else if (j == 0 || j == world_width - 1)
-            {
-                game_board += "|";
-            }
-            else
-            {
-                bool drawn = false;
-                for (int k = 0; k < organisms.size(); k++)
-                {
-                    if (organisms[k]->GetX() == j && organisms[k]->GetY() == i && organisms[k]->getAliveStatus())
-                    {
-                        game_board += getAnsiColor(organisms[k]->getColor());
-                        game_board += organisms[k]->draw();
-                        game_board += resetColor;                       
-                        drawn = true;
-                        break;
-                    }
-                }
-                if (!drawn)
-                {
-                    game_board += " ";
-                }
-            }
+            game_board += prepareBoardBeforeDrawing(j, i);
         }
         game_board += "\n";
     }
     system("cls");
-    cout<<"Game of life by Aleksandra Dulska s208030"<<endl;
-    cout<<game_board;
+    cout << "Game of life by Aleksandra Dulska s208030" << endl;
+    cout << game_board;
     cout << "~~~~~~~Game updates~~~~~~~" << endl;
     for (int i = 0; i < comments.size(); i++)
     {
@@ -162,7 +189,7 @@ Organism *World::getOrganismPossition(int x, int y)
 void World::addcomment(string com)
 {
     comments.push_back(com);
-    if (comments.size() > 7)
+    if (comments.size() > MaxNumberofCommentsOnScreen)
     {
         comments.erase(comments.begin());
     }
@@ -175,77 +202,58 @@ void World::getRandomFreePositions(int &randX, int &randY)
         randY = (rand() % (world_height - 2)) + 1;
     } while (getOrganismPossition(randX, randY) != nullptr);
 }
-void World::spawnOrganisms()
+Organism *World::createSpecificOrganism(string name, int x, int y, int age)
+{
+    if (name == "Wolf")
+        return new Wolf(x, y, this);
+    if (name == "Sheep")
+        return new Sheep(x, y, this);
+    if (name == "Fox")
+        return new Fox(x, y, this);
+    if (name == "Turtle")
+        return new Turtle(x, y, this);
+    if (name == "Antelope")
+        return new Antelope(x, y, this);
+    if (name == "CyberSheep")
+        return new CyberSheep(x, y, this);
+    if (name == "Grass")
+        return new Grass(x, y, age, this);
+    if (name == "Sow_thistle")
+        return new Sow_thistle(x, y, age, this);
+    if (name == "Guarana")
+        return new Guarana(x, y, age, this);
+    if (name == "Belladonna")
+        return new Belladonna(x, y, age, this);
+    if (name == "Sosnowsky")
+        return new Sosnowsky(x, y, age, this);
+    return nullptr;
+}
+void World::spawnSpecificOrganism(string name, int count)
 {
     int randX, randY;
-    getRandomFreePositions(randX, randY);
-
-    int wolves = (rand() % 4) + 1;
-    for (int i = 0; i < wolves; i++)
+    for (int i = 0; i < count; i++)
     {
         getRandomFreePositions(randX, randY);
-        addOrganism(new Wolf(randX, randY, this));
+        Organism *newOrg = createSpecificOrganism(name, randX, randY, 0);
+        if (newOrg != nullptr)
+        {
+            addOrganism(newOrg);
+        }
     }
-    int sheeps = (rand() % 5) + 1;
-    for (int i = 0; i < sheeps; i++)
-    {
-        getRandomFreePositions(randX, randY);
-        addOrganism(new Sheep(randX, randY, this));
-    }
-    int grass = (rand() % 11) + 10;
-    for (int i = 0; i < grass; i++)
-    {
-        getRandomFreePositions(randX, randY);
-        addOrganism(new Grass(randX, randY, 0, this));
-    }
-    int thistles = (rand() % 5) + 1;
-    for (int i = 0; i < thistles; i++)
-    {
-        getRandomFreePositions(randX, randY);
-        addOrganism(new Sow_thistle(randX, randY, 0, this));
-    }
-    int guarans = (rand() % 4) + 1;
-    for (int i = 0; i < guarans; i++)
-    {
-        getRandomFreePositions(randX, randY);
-        addOrganism(new Guarana(randX, randY, 0, this));
-    }
-    int bella = (rand() % 2) + 1;
-    for (int i = 0; i < bella; i++)
-    {
-        getRandomFreePositions(randX, randY);
-        addOrganism(new Belladonna(randX, randY, 0, this));
-    }
-    int sosnowskys = (rand() % 2) + 1;
-    for (int i = 0; i < sosnowskys; i++)
-    {
-        getRandomFreePositions(randX, randY);
-        addOrganism(new Sosnowsky(randX, randY, 0, this));
-    }
-    int cybers = (rand() % 2) + 1;
-    for (int i = 0; i < cybers; i++)
-    {
-        getRandomFreePositions(randX, randY);
-        addOrganism(new CyberSheep(randX, randY, this));
-    }
-    int foxes = (rand() % 3) + 1;
-    for (int i = 0; i < foxes; i++)
-    {
-        getRandomFreePositions(randX, randY);
-        addOrganism(new Fox(randX, randY, this));
-    }
-    int antelopes = (rand() % 3) + 1;
-    for (int i = 0; i < antelopes; i++)
-    {
-        getRandomFreePositions(randX, randY);
-        addOrganism(new Antelope(randX, randY, this));
-    }
-    int turtles = (rand() % 3) + 1;
-    for (int i = 0; i < turtles; i++)
-    {
-        getRandomFreePositions(randX, randY);
-        addOrganism(new Turtle(randX, randY, this));
-    }
+}
+void World::spawnOrganisms()
+{
+    spawnSpecificOrganism("Wolf", (rand() % WolfAppearanceChance) + 1);
+    spawnSpecificOrganism("Sheep", (rand() % SheepAppearanceChance) + 1);
+    spawnSpecificOrganism("Grass", (rand() % GrassAppearanceChance) + 10);
+    spawnSpecificOrganism("Sow_thistle", (rand() % SowThistleAppearanceChance) + 1);
+    spawnSpecificOrganism("Guarana", (rand() % GuaranaAppearanceChance) + 1);
+    spawnSpecificOrganism("Belladonna", (rand() % BelladonnaAppearanceChance) + 1);
+    spawnSpecificOrganism("Sosnowsky", (rand() % SosnowskyAppearanceChance) + 1);
+    spawnSpecificOrganism("CyberSheep", (rand() % CyberSheepAppearanceChance) + 1);
+    spawnSpecificOrganism("Fox", (rand() % FoxAppearanceChance) + 1);
+    spawnSpecificOrganism("Antelope", (rand() % AntelopeAppearanceChance) + 1);
+    spawnSpecificOrganism("Turtle", (rand() % TurtleAppearanceChance) + 1);
 }
 int World::getSpeciesNumber(string speciesName)
 {
@@ -299,41 +307,42 @@ void World::saveToFile(string fileName)
     file.close();
     addcomment("Game state saved to " + fileName);
 }
-void World::loadFromFile(string fileName){
+void World::loadFromFile(string fileName)
+{
     ifstream file(fileName);
     if (!file.is_open())
     {
         addcomment("Couldnt open the file");
         return;
     }
-    for (int i = 0; i < organisms.size(); i++) {
+
+    for (int i = 0; i < organisms.size(); i++)
+    {
         delete organisms[i];
     }
     organisms.clear();
+    comments.clear();
+
+
     int newWidth, newHeight;
     file >> newWidth >> newHeight;
     string name;
     int x, y, strength, age;
-    while (file >> name >> x >> y >> strength >> age) {
-        Organism* newOrg = nullptr;
-        if (name == "Wolf") newOrg = new Wolf(x, y,this);
-        else if (name == "Sheep") newOrg = new Sheep(x, y, this);
-        else if (name == "Fox") newOrg = new Fox(x, y,this);
-        else if (name == "Turtle") newOrg = new Turtle(x, y, this);
-        else if (name == "Antelope") newOrg = new Antelope(x, y,this);
-        else if (name == "CyberSheep") newOrg = new CyberSheep(x, y, this);
-        else if (name == "Grass") newOrg = new Grass(x, y, age, this);
-        else if (name == "Sow_thistle") newOrg = new Sow_thistle(x, y, age, this);
-        else if (name == "Guarana") newOrg = new Guarana(x, y, age, this);
-        else if (name == "Belladonna") newOrg = new Belladonna(x, y, age, this);
-        else if (name == "Sosnowsky") newOrg = new Sosnowsky(x, y, age, this);
-        else if (name == "Human") {
+    while (file >> name >> x >> y >> strength >> age)
+    {
+        Organism *newOrg = nullptr;
+        if (name == "Human")
+        {
             int purificationCooling;
-            file>>purificationCooling;
+            file >> purificationCooling;
             newOrg = new Human(x, y, age, this);
-            ((Human*)newOrg)->setPurificationState(purificationCooling);
+            ((Human *)newOrg)->setPurificationState(purificationCooling);
         }
-        if (newOrg != nullptr) {
+        else{
+            newOrg = createSpecificOrganism(name,x,y,age);
+        }
+        if (newOrg != nullptr)
+        {
             newOrg->setStrength(strength); // Przywracamy mu zapisaną siłę
             addOrganism(newOrg);
         }

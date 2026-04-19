@@ -57,7 +57,7 @@ void Animal::handleBreeding(Organism *other)
     { // where 5 is the max number of animals of one species
         world->addcomment("There is no place for a baby " + this->getName() + " at the moment");
     }
-    else if (this->orgMultiplication(babyX, babyY))
+    else if (this->FindFreeAdjacentSpot(babyX, babyY))
     {
         Organism *baby = this->newOrgBorn(babyX, babyY);
         world->addOrganism(baby);
@@ -70,7 +70,7 @@ void Animal::handleBreeding(Organism *other)
 void Animal::AntelopeRunaway(Organism *other)
 {
     int escapeX, escapeY;
-    if (this->orgMultiplication(escapeX, escapeY))
+    if (this->FindFreeAdjacentSpot(escapeX, escapeY))
     {
         world->addcomment("Antelope runs away from " + this->getName());
         int oldAntelopeX = other->GetX();

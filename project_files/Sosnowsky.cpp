@@ -5,8 +5,9 @@
 #include "Sosnowsky.h"
 #include "World.h"
 using namespace std;
+#define SosnowskyStrength 10
 
-Sosnowsky::Sosnowsky(int position_x, int position_y, int age, World *world) : Plant(10, position_x, position_y, 0, world) {}
+Sosnowsky::Sosnowsky(int position_x, int position_y, int age, World *world) : Plant(SosnowskyStrength, position_x, position_y, 0, world) {}
 char Sosnowsky::draw()
 {
     return '$';
@@ -19,8 +20,7 @@ Organism *Sosnowsky::newOrgBorn(int babyX, int babyY)
 {
     return new Sosnowsky(babyX, babyY, 0, this->world);
 }
-void Sosnowsky::action()
-{
+void Sosnowsky::killAllAnimalsAround(){
     int nowX = this->GetX();
     int nowY = this->GetY();
 
@@ -42,5 +42,9 @@ void Sosnowsky::action()
             }
         }
     }
+}
+void Sosnowsky::action()
+{
+    killAllAnimalsAround();
     Plant::action();
 }

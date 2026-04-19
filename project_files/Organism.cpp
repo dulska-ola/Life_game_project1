@@ -73,7 +73,7 @@ int Organism::getAge(){
 void Organism::getOlder(){
     age++;
 }
-bool Organism::orgMultiplication(int& newX, int& newY){
+bool Organism::FindFreeAdjacentSpot(int& newX, int& newY){
 
     int dx[] = {-1, 0, 1, -1, 1, -1, 0, 1};
     int dy[] = {-1, -1, -1, 0, 0, 1, 1, 1};
