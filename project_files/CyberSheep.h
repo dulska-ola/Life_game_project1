@@ -14,6 +14,7 @@ public:
     std::string getName();
     void action() override;
     void collision(Organism* other) override;
+    Organism* findNearestSosnowsky();
     ~CyberSheep()=default;
     int getColor() override { return CyberSheepDefaultColor; }
 };

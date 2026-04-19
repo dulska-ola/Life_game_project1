@@ -3,8 +3,9 @@
 #include "Plant.h"
 #include "Belladonna.h"
 using namespace std;
+#define BelladonnaStrength 99
 
-Belladonna::Belladonna(int position_x, int position_y, int age, World *world) : Plant(99, position_x, position_y, 0, world) {}
+Belladonna::Belladonna(int position_x, int position_y, int age, World *world) : Plant(BelladonnaStrength, position_x, position_y, 0, world) {}
 char Belladonna::draw()
 {
     return '#';

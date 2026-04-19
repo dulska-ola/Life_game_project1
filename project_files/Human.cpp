@@ -6,7 +6,9 @@
 #include "Human.h"
 #include "World.h"
 
-Human::Human(int position_x, int position_y, int age, World *world) : Animal(5, 4, position_x, position_y, age, world) {}
+Human::Human(int position_x, int position_y, int age, World *world) : Animal(5, 4, position_x, position_y, age, world) {
+    this->purificationState =0;
+}
 
 char Human::draw()
 {
